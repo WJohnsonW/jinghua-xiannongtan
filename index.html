@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>京華尋蹤 · 先農壇篇 · V4.3</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>京華尋蹤 · 先農壇篇 · V4.4</title>
 <style>
 *{box-sizing:border-box}body{--red:#a33824;--line:#d8cdb7;--paper:#fbf7eb;margin:0;background:var(--paper);color:#312d23;font-family:"Songti TC","Noto Serif CJK TC",SimSun,serif}button,select,input{font:inherit;color:inherit;cursor:pointer;background:none;border:none}button:hover,a,button.active{color:var(--red)}header,nav,footer,main,.search{display:flex;align-items:center}header{height:78px;padding:0 3%;border-bottom:1px solid var(--line);gap:16px}.seal{background:var(--red);color:white;font:15px/1 serif;padding:5px;outline:1px solid #fbf7eb;outline-offset:-3px;border-radius:4px}strong{font-size:29px;letter-spacing:4px}header>span{border-left:1px solid var(--line);padding-left:18px;letter-spacing:3px}nav{margin:auto;gap:3vw;height:100%}nav button{height:100%;letter-spacing:2px;padding:0 3px}nav .active{border-bottom:3px solid}.search{gap:12px;border:1px solid #bcae94;border-radius:5px;padding:10px 16px;font-size:14px}i{width:15px;height:15px;border:1.7px solid;border-radius:50%;position:relative}i:after{content:'';position:absolute;width:7px;height:2px;background:currentColor;transform:rotate(45deg);bottom:-2px;right:-5px}
 main{align-items:stretch;height:max(570px,calc(100dvh - 222px))}#map{overflow:hidden;position:relative;flex:1;background:#e6d9b8;touch-action:none;cursor:grab}#world{position:absolute;inset:0;user-select:none}#world img{width:100%;height:100%;display:block}#pins button{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;background:#fff9e8;border:1px solid #725e39;box-shadow:0 3px 10px #37231140;border-radius:4px;padding:7px 12px;letter-spacing:2px;font-weight:bold;font-size:17px}#pins button:before{content:'';position:absolute;left:50%;top:100%;height:20px;border-left:2px solid #6e4222}#pins button:after{content:'';position:absolute;left:50%;top:calc(100% + 15px);transform:translateX(-43%);border-radius:50%;background:#a93821;border:2px solid white;width:10px;height:10px;box-shadow:0 0 0 4px #96331555}#pins .chosen{color:white;background:var(--red);border-color:#852918;z-index:1}#pins .chosen:after{box-shadow:0 0 0 7px #b3482855,0 0 0 12px #fff5}
@@ -476,7 +476,164 @@ body:has(#journey43[open]){overflow:hidden}
 .match43{margin-top:20px;border-top:1px solid var(--line);padding:16px 0;text-align:left;width:100%;line-height:1.7}
 .match43 small{display:block;margin-bottom:6px}
 
-</style><header><button class="seal openSeal" title="回到序幕" aria-label="回到序幕" onclick="seeCover()">京華<br>尋蹤</button><strong>京華尋蹤</strong><span>先農壇篇</span><nav><button onclick="home()" class="active">壇域地圖</button><button onclick="open43()">時空導讀</button><button onclick="directory()">地點索引</button><button onclick="gallery()">實景相冊</button><button onclick="sources()">史料文獻</button></nav><button id="studyEntry" onclick="collate()">三推還是四推？</button><button class="search" onclick="searchBox()" aria-label="檢索史料"><i></i> <span>檢索史料</span></button></header>
+/* V4.4 史料研讀 */
+#modal.lab44{--pine:#204f42;--quiet:#695f49;width:min(1110px,96vw);max-width:100%;padding:0;max-height:94dvh;border:0;overscroll-behavior:contain;scrollbar-gutter:auto}
+body:has(#modal.lab44[open]){overflow:hidden}
+#modal.lab44 .close{z-index:10;top:8px;border-radius:0;right:0;margin:8px 1.3% 0 0;width:40px;height:42px;line-height:1;font-size:28px}
+.lab44 article{min-width:0}
+.lab44 button,.lab44 a,.lab44 summary{padding:0;line-height:1.55;color:var(--pine);cursor:pointer}
+.lab44 button:hover,.lab44 a:hover,.lab44 summary:hover,.lab44 button[aria-pressed=true]{color:var(--red)}
+.lab44 button:disabled{color:var(--quiet);cursor:default}
+.lab44 small{color:var(--quiet);font-size:14px;line-height:1.7}
+.lab44 a{display:inline;width:auto;border:0}
+.lab44 :is(button,a,summary):focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.top44,.top44>div,.heading44,.foot44,.row44,.dates44,.pick44,.findTabs44,.samples44,.ask44,.check44{display:flex;align-items:center}
+.top44{position:sticky;z-index:5;top:0;border-bottom:1px solid var(--line);background:var(--paper);padding:0 64px 0 4%;gap:6%;height:61px}
+.top44>b{font-size:16px;color:var(--pine);letter-spacing:.09em}
+.top44>div{gap:clamp(15px,2.7vw,40px)}
+.top44 button{padding:17px 0 14px;letter-spacing:1px;font-size:17px;border-bottom:3px solid transparent}
+.top44 button[aria-pressed=true]{border-color:currentColor}
+.inside44{padding:23px 4% 26px}
+.heading44,.foot44,.check44{justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
+.heading44{margin-bottom:16px}
+.lab44 .heading44 h2{font-size:clamp(28px,3.1vw,39px);letter-spacing:.055em;margin:0;line-height:1.38}
+.lab44 .inside44 p{font-size:17px;line-height:1.8;margin:10px 0 16px}
+.lab44 .inside44 h3{font-size:clamp(20px,2vw,25px);letter-spacing:.03em;color:inherit;line-height:1.5;margin:10px 0 12px;text-wrap:pretty}
+.row44,.samples44{gap:4px 22px;flex-wrap:wrap}
+.lab44 :is(.row44,.samples44,.hitOps44,.methods44,.heading44,.skip44,.foot44) :is(button,a):not(.solid44),.table44 button{font-size:15px;text-decoration:underline;text-decoration-color:#9eab9e;text-underline-offset:5px;padding-block:7px}
+.lab44 .solid44{display:inline-block;color:var(--paper);background:var(--pine);letter-spacing:.07em;font-size:16px;min-height:44px;padding:9px 18px;white-space:nowrap}
+.lab44 .solid44:hover{color:white;background:var(--red)}
+.foot44{border-top:1px solid var(--line);margin:23px 0 7px;padding-top:13px}
+.foot44 small{max-width:70%}
+.dates44{margin:14px 0 25px}
+.dates44 button{flex:1;border-top:1px solid #b9ae96;white-space:nowrap;font-size:16px;padding:9px 2px 0}
+.dates44 button[aria-pressed=true]{border-top:3px solid currentColor;padding-top:7px;font-weight:700}
+.dates44 small{display:block;letter-spacing:1px;font-weight:400}
+.dates44 [aria-pressed=true] small{color:var(--red)}
+.columns44,.methods44{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:6%}
+.columns44>div{min-width:0}
+.original44{padding:8px 0}
+.kicker44,.methods44 section>span{color:var(--red);font-size:15px;letter-spacing:.05em}
+.quote44{font-size:clamp(29px,3.4vw,43px);letter-spacing:.03em;color:var(--pine);font-weight:600;line-height:1.7;margin:22px 0 16px;text-wrap:balance}
+.quote44 button{font-size:inherit;font-weight:inherit;letter-spacing:inherit;line-height:1.52;vertical-align:baseline;color:inherit;padding:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;text-decoration-color:#ac9c7b}
+.quote44 button[aria-pressed=true]{text-decoration-color:currentColor;text-decoration-thickness:2px}
+.explain44{margin:14px 0 13px;padding:12px 0 0;border-top:1px solid var(--line)}
+.explain44 b{color:var(--red);font-size:17px;letter-spacing:1px}
+.lab44 .inside44 .context44{font-size:16px;color:#5b503c;margin:15px 0 5px}
+.lab44 :is(.original44,.methods44,.choose44) details,.lab44 details.choose44{border-top:1px solid var(--line);margin:13px 0;padding:10px 0}
+.lab44 details summary{font-size:15px;padding:4px 0}
+.lab44 .inside44 details p{font-size:15px}
+.decision44{padding:8px 0 0}
+.pick44{gap:0}
+.pick44 button{border:1px solid #998b70;min-height:44px;font-size:17px;letter-spacing:.06em;flex:1}
+.pick44 button+button{border-left:0}
+.pick44 button:hover{color:var(--red)}
+.pick44 button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:var(--paper)}
+.skip44{margin:12px 0}
+.math44{margin:10px 0 13px}
+.math44>div{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:5px 0;border-bottom:1px solid var(--line)}
+.math44>div span:nth-child(2){font:18px Georgia,serif}
+.math44>div:last-child{color:var(--red)}
+.math44>div:last-child b{font-size:24px}
+.lab44 .inside44 .short44{font-size:16px;line-height:1.7}
+.lab44 .inside44 .math44~h3{font-size:18px;color:var(--pine);margin-top:14px}
+.check44{font-size:15px;margin:9px 0}
+.check44 .pick44{flex:1;min-width:175px;max-width:225px}
+.check44 .pick44 button{min-height:39px;font-size:15px;padding:0 5px}
+#saved44{margin:12px 0;font-size:14px;color:var(--red);line-height:1.7}
+#why{display:block;width:100%;resize:vertical;padding:8px;background:transparent;font:inherit;line-height:1.5;margin-top:5px;border:1px solid #b8a989;border-radius:0}
+.scroll44{width:100%;overflow:auto;overscroll-behavior-inline:contain;margin:16px 0 5px}
+.table44{border-collapse:collapse;text-align:left;white-space:nowrap;width:100%;border-top:1px solid var(--pine)}
+.table44 th,.table44 td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;font-weight:400}
+.table44 th:first-child{text-align:left}
+.table44 thead{color:var(--pine)}
+.table44 :is(th,td)+:is(th,td){border-left:1px solid var(--line)}
+.table44 tbody th small{display:block}
+.table44 tbody th button{padding-block:3px}
+.table44 .ai44{color:var(--red);font-size:18px;font-weight:600}
+.experiment44{text-align:left;white-space:normal;min-width:670px}
+.experiment44 td{text-align:left;font-size:15px}
+.methods44{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 5%}
+.methods44 section{border-top:1px solid var(--line);padding-top:18px}
+.methods44 .sources44 a{display:block;text-decoration:none;margin:0;padding:5px 0}
+.ask44{align-items:stretch;max-width:820px}
+.ask44 input{flex:1;min-width:0;font-size:19px;border:1px solid var(--pine);background:transparent;padding:11px 14px;border-radius:0;color:var(--pine);appearance:none}
+.ask44 .solid44{padding-inline:26px}
+.samples44{margin:5px 0 15px}
+.findTabs44{gap:20px;border-bottom:1px solid var(--line)}
+.findTabs44 button{padding:8px 0;border-bottom:3px solid transparent}
+.findTabs44 button[aria-pressed=true]{border-color:currentColor}
+.findTabs44 small{margin-left:auto}
+.status44{font-size:15px;color:var(--quiet);line-height:1.7;margin:14px 0}
+.hit44{display:grid;grid-template-columns:54px 1fr auto;gap:1.5%;border-top:1px solid var(--line);align-items:start;padding:14px 0 12px}
+.order44{font:30px/1 Georgia,serif;color:var(--red)}
+.excerpt44{display:block;text-align:left;font-size:clamp(20px,2vw,26px);font-weight:600;letter-spacing:.04em;margin:3px 0}
+.hit44 details{margin-top:4px}
+.hitOps44{display:flex;gap:1px 16px;flex-wrap:wrap;justify-content:flex-end;max-width:250px;align-items:baseline}
+.lab44 .hitOps44 :is(button,a):not(.solid44){font-size:14px}
+.lab44 .hitOps44 button:last-child{font-weight:600;color:var(--red)}
+.choose44 select{position:static;max-width:100%;border:1px solid #b8a989;padding:7px;margin:8px 14px 8px 0}
+.privacy44{display:block;margin-top:9px}
+@media(max-width:880px){
+ .top44>b{display:none}.top44{justify-content:space-between}
+ .columns44{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4%}
+ .lab44 .heading44 h2{font-size:29px}
+ .dates44 button{font-size:15px}
+}
+@media(max-width:720px){
+ #modal.lab44{width:100%;max-height:100dvh;height:100dvh;margin:0}
+ #modal.lab44 .close{width:34px;margin:5px 5px 0 0;top:5px}
+ .top44{height:52px;padding:0 44px 0 15px}
+ .top44>div{justify-content:space-between;gap:0;width:100%}
+ .top44 button{letter-spacing:0;font-size:clamp(13px,3.75vw,16px);padding:13px 0 11px;white-space:nowrap}
+ .inside44{padding:15px 16px calc(24px + env(safe-area-inset-bottom))}
+ .lab44 .heading44 h2{font-size:clamp(23px,6.2vw,29px);letter-spacing:0}
+ .lab44 .inside44 h3{font-size:20px;margin:6px 0}
+ .lab44 .inside44 p{font-size:16px;margin:8px 0 12px}
+ .lab44 small{font-size:13px;line-height:1.55}
+ .heading44{gap:4px 8px;margin-bottom:10px}
+ .dates44{display:grid;grid-template-columns:repeat(3,1fr);margin:8px 0 13px}
+ .dates44 button{padding:5px 0 6px;font-size:14px}
+ .dates44 button[aria-pressed=true]{padding-top:3px}
+ .dates44 small{font-size:12px}
+ .columns44,.methods44{grid-template-columns:minmax(0,1fr);gap:16px}
+ .kicker44{font-size:14px}
+ .quote44{font-size:clamp(24px,7.2vw,34px);margin:10px 0 9px}
+ .original44{padding:0}.decision44{border-top:1px solid var(--line);padding-top:12px}
+ .lab44 .inside44 .context44{font-size:15px;margin-top:6px}
+ .lab44 :is(.row44,.samples44,.hitOps44,.foot44,.skip44) :is(button,a):not(.solid44){font-size:14px}
+ .lab44 .solid44{min-height:42px;font-size:15px}
+ .row44,.samples44{gap:2px 17px}
+ .skip44{margin:9px 0}
+ .foot44{margin-top:16px;padding-top:8px}
+ .foot44 small{max-width:none}
+ .check44{display:block;margin:11px 0}
+ .check44 .pick44{max-width:none;margin-top:6px}
+ .check44 .pick44 button{min-height:42px}
+ .ask44 input{font-size:16px;padding:10px}
+ .ask44 .solid44{padding-inline:13px}
+ .samples44{margin-bottom:4px}
+ .findTabs44{gap:12px;font-size:15px}
+ .findTabs44 small{font-size:12px}
+ .hit44{grid-template-columns:28px minmax(0,1fr);gap:3px 8px}
+ .hit44 .order44{font-size:21px}
+ .hitOps44{grid-column:2;max-width:none;justify-content:flex-start;gap:1px 13px}
+ .table44 th,.table44 td{padding:7px}
+ .table44 tbody th,.table44 thead th[rowspan]{position:sticky;left:0;z-index:1;background:var(--paper)}
+ .table44.experiment44 tbody th{position:static}
+ .table44 tbody th small{font-size:12px}
+}
+@media(max-width:365px){
+ .top44{padding-inline:9px 40px}.top44 button{font-size:12px}
+ .inside44{padding-inline:12px}.dates44 button{font-size:13px}
+ .lab44 .heading44 h2{font-size:22px}
+ .lab44 small{font-size:12px}
+ .findTabs44{gap:7px;font-size:14px}
+ .row44{gap:1px 12px}
+}
+
+
+</style><header><button class="seal openSeal" title="回到序幕" aria-label="回到序幕" onclick="seeCover()">京華<br>尋蹤</button><strong>京華尋蹤</strong><span>先農壇篇</span><nav><button onclick="home()" class="active">壇域地圖</button><button onclick="open43()">時空導讀</button><button onclick="directory()">地點索引</button><button onclick="gallery()">實景相冊</button><button onclick="sources()">史料文獻</button></nav><button id="studyEntry" onclick="collate()">AI 史料校讀</button><button class="search" onclick="searchBox()" aria-label="檢索史料"><i></i> <span>檢索史料</span></button></header>
 <main><section id="map" aria-label="先農壇互動示意圖"><div id="world"><div id="stage"><div id="art35"></div><div id="pins"></div></div><div id="labels"></div></div>
 <div id="layers" role="group" aria-label="地圖圖層"><button aria-pressed="true" onclick="layer(false)"><span>壇域</span>繪圖</button><button aria-pressed="false" onclick="layer(true)"><span>導覽</span>平面</button><button aria-pressed="false" onclick="layer(2)">立體<span>鳥瞰</span></button></div><button id="turn42" aria-label="切換鳥瞰方向" onclick="switch42()">換向</button>
 <select id="zone" aria-label="放大院落"><option value="-1">全壇總覽</option><option value="0">太歲殿院落</option><option value="1">神廚院落</option><option value="2">神倉院落</option><option value="3">慶成宮</option><option value="4">祭壇與親耕</option><option value="5">壇門與通道</option></select>
@@ -485,7 +642,7 @@ body:has(#journey43[open]){overflow:hidden}
 <div id="controls"><button aria-label="放大" onclick="zoom(1.25)">＋</button><button aria-label="縮小" onclick="zoom(.8)">−</button><button aria-label="還原視圖" onclick="resetMap();render()">◎</button></div>
 <button hidden id="continue" onclick="tour()">返回導讀</button><button id="note" onclick="mapInfo()">今址示意圖<span> · 非等比例</span></button></section>
 <aside id="detail" aria-live="polite"></aside></main>
-<footer><div><h2>歷史沿革</h2><small id="eventTitle"></small><button id="edition" onclick="editions()">V4.3 · 版本紀錄</button></div><div id="line"></div><div id="eventText"></div></footer>
+<footer><div><h2>歷史沿革</h2><small id="eventTitle"></small><button id="edition" onclick="editions()">V4.4 · 版本紀錄</button></div><div id="line"></div><div id="eventText"></div></footer>
 <dialog id="journey43" aria-label="先農壇時空導讀">
 <div class="bar43">
  <div class="word43">京華尋蹤　／　先農壇</div>
@@ -1066,10 +1223,6 @@ function recap(){
 function exportNotes(){
  let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([csvText()],{type:'text/csv;charset=utf-8'}));link.download='先農壇推數校讀.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
 }
-function method(){
- openStudy(studyNav(2)+'<h2>怎樣讀一個「推」字？</h2><p>《月令》定下的數字，到了明清還一樣嗎？先圈出人物，再區分禮文、定儀、記事和命令。把同一種動作排在一起，比較才有意義。</p><h3>AI 如何參與</h3><p>製作時以 ChatGPT 協助從原文摘取主語、動作、數量和時段，草擬標註、說明與程式。網站供讀者核對原文和修改判讀。地圖以館方導覽圖為底本，由 AI 協助以程式重繪。圖面只供辨位。</p><h3>本次 AI 試讀</h3><p>本版另由 ChatGPT 根據六條選文及其時段寫出一組試讀，抽取動作、次數及證據限制。這組文字預先寫入網頁，與原版編讀註釋分欄保留。兩者可能互相影響，不能當作獨立驗證。</p><h3>試做一次校讀</h3><p>把「三推畢，加一推」交給只找第一個數字的程式，會得到三。把「加一推」視作同一人的第二個動作，才會合計四。這是讀法示例，並非模型準確率測試。</p><p>「帝藉」依《禮記》轉錄，另一本《古今圖書集成》引作「帝籍」。兩種寫法都保留。卷次、篇目和段首詞可用來在外部轉錄本定位，本站附《古今圖書集成》三頁相關書影，逐頁說明其與選文的關係。六條選文的底本仍為電子轉錄，沒有據此宣稱全部引文已校勘。</p><h3>可以重做的部分</h3><p>六條摘錄是選例，不能據以統計整個朝代。打開推數校讀，先記下判斷，再看 AI 試讀，根據原文修訂、寫下理由並匯出表格。選項判分、檢索與表格均在瀏覽器運行，沒有即時生成問答。</p>'+sourceAt(8,'孟春、季秋')+sourceAt(9,'弘治、嘉靖')+sourceAt(10,'順治至乾隆')+sourceAt(11,'圖卷與空間')+'<div class="loc">'+primary('校讀六條原文','collate()')+primary('查看三頁書影','printView(0)')+'<button class="cite" onclick="sources()">全部史料及圖版</button></div>')
-}
-
 </script><script>
 // The guide dates identify texts, never reconstructed building footprints.
 const stopDate=['弘治元年（1488）','嘉靖十六年（1537）','雍正二年（1724）','順治十一年（1654）','《月令》季秋 · 無確年']
@@ -1081,10 +1234,10 @@ function viewStop(i){
  locate(i)
 }
 function editions(){
- show(`<h2>版本紀錄</h2><small>V4.3　／　時空導讀</small><p>對讀弘治與順治兩套親耕定儀，沿十一個年份查閱壇域變化，從四組實拍回看育才學校舊址。地圖依今日館圖示意，虛線只表達禮序。另修正慶成宮正殿的鳥瞰屋頂。</p><button class="cite" onclick="open43(0)">親耕禮序 ↗</button>　<button class="cite" onclick="open43(1)">壇域變遷 ↗</button>　<button class="cite" onclick="open43(2)">育才舊址 ↗</button><hr><small>V4.2　／　立體鳥瞰</small><p>三種視圖共用同一組今址坐標。鳥瞰可切換兩個方向，點選建築可放大院落。另選七處建築，從實拍對照形制。</p><button class="cite" onclick="study42(0)">形制對讀　↗</button><hr><small>V4.1　／　實景序幕</small><p>新增三幅開場實景與專題入口。點選頁首印記回到序幕。</p><button class="cite" onclick="modal.close();seeCover()">回到序幕</button><hr><small>2026 年 12 月 28 日　／　V4.0</small>
+ show(`<h2>版本紀錄</h2><small>V4.4　／　AI 史料校讀</small><p>從文中的數字讀到證據的界限。六條選文現可逐字查看 AI 預先生成的標註，分別覆核推數與實行證據。白話尋文在你的瀏覽器訓練小型模型，協助查找十二段引文。</p><button class="cite" onclick="collate()">推數校讀 ↗</button>　<button class="cite" onclick="finder44()">白話尋文 ↗</button>　<button class="cite" onclick="method()">研究方法 ↗</button><hr><small>V4.3　／　時空導讀</small><p>對讀弘治與順治兩套親耕定儀，沿十一個年份查閱壇域變化，從四組實拍回看育才學校舊址。地圖依今日館圖示意，虛線只表達禮序。另修正慶成宮正殿的鳥瞰屋頂。</p><button class="cite" onclick="open43(0)">親耕禮序 ↗</button>　<button class="cite" onclick="open43(1)">壇域變遷 ↗</button>　<button class="cite" onclick="open43(2)">育才舊址 ↗</button><hr><small>V4.2　／　立體鳥瞰</small><p>三種視圖共用同一組今址坐標。鳥瞰可切換兩個方向，點選建築可放大院落。另選七處建築，從實拍對照形制。</p><button class="cite" onclick="study42(0)">形制對讀　↗</button><hr><small>V4.1　／　實景序幕</small><p>新增三幅開場實景與專題入口。點選頁首印記回到序幕。</p><button class="cite" onclick="modal.close();seeCover()">回到序幕</button><hr><small>2026 年 12 月 28 日　／　V4.0</small>
  <p>本頁保留初賽提交時的網頁版本。簡報中的截圖和操作步驟以 V3.5 為準。</p>
  <a href="submission.html" target="_blank" rel="noopener">另開初賽提交版 V3.5</a>
- <h3>本版更新</h3>
+ <h3>早期版本更新</h3>
  <p>校讀頁先收錄你的判斷，再顯示本版 AI 試讀和原版編讀註釋。另增三頁《古今圖書集成》書影，作為選文的對照材料。</p>
  <p>導讀的年代與今址圖分開標示。育才學校舊址增設同向照片比較。</p>
  <div class="loc"><button class="cite" onclick="collate()">試讀六條選文</button><button class="cite" onclick="printView(0)">書影對照</button><button class="cite" onclick="campus()">校舍舊址</button></div>`)
@@ -1107,50 +1260,6 @@ const sheets=[
  [51,'順治十一年','《大清會典》','中欄可見年號，下欄循「上秉耒」向下讀。','上秉耒。三推訖。','《集成》這裏引《大清會典》，稱「上」。《清史稿》寫作「帝秉耒三推」。主語用字有別，兩段都把三推記在皇帝名下。',[31.4,65,4.2,13]]
 ]
 const pageFor=n=>n<=2?n:null
-function collate(n=entry,stay=false){
- const scroll=stay?modal.scrollTop:0
- entry=n
- const [time,year,kind,ref,q,who,num,comment]=pushes[n], [subject,explain,count,key]=trials[n]
- const done=initial[n]!=null, countDone=initial.filter(v=>v!=null).length
- const related=pageFor(n)
- const tabs=pushes.map(([label,yr],j)=>`<button aria-pressed="${n===j}" onclick="collate(${j})"><b>${label}</b><small>${yr} · ${asText(finalRead[j])}</small></button>`).join('')
- const compareText=done?`<div class="readNotes"><section><h3>AI 試讀　${asText(count)}</h3><small>${subject} · 預先生成</small><p>${explain}</p></section><section><h3>原版編讀　${asText(num)}</h3><small>${who} · V3.5</small><p>${comment}</p></section></div>`:''
- const buttons=[3,4,0].map(v=>`<button aria-pressed="${finalRead[n]===v}" onclick="revise(${v})">${asText(v)}</button>`).join('')
- openStudy(studyNav(1)+`<div class="workbench"><div class="spread"><h2>三推，還是四推？</h2><small>已讀 ${countDone} / 6</small></div>
- <div class="yearTabs">${tabs}</div>
- <div class="folio"><small>${refs[ref][1]}　／　${time}　／　${kind}</small>
- <blockquote>${done?q.replace(key,'<mark>'+key+'</mark>'):q}</blockquote>
- <div class="readingLinks"><a target="_blank" rel="noopener noreferrer" href="${fulltext(n)}">查看轉錄全文</a>${related!=null?`<button onclick="printView(${related})">對照《集成》書影</button>`:`<button onclick="printView(2)">延伸閱讀 · 順治書影</button>`}</div></div>
- <div class="verdictRow"><div><b>${done?'我的覆核':'文中天子的推數是多少？'}</b><small>${done?'初判 '+asText(initial[n])+'　·　可改選覆核結果':'先選一次，再對照 AI 試讀與編讀註釋。'}</small></div><div class="verdictChoices">${buttons}</div></div>
- <div aria-live="polite">${compareText}</div>
- ${done?`<label for="why">判讀依據</label><textarea id="why" rows="2" maxlength="500" placeholder="哪個字影響了判斷？也可以記下存疑的原因。" oninput="reasons[entry]=this.value"></textarea>`:''}
- <div class="loc workActions"><button class="cite" onclick="resetNotes()">清除紀錄</button><button class="cite" onclick="exportNotes()">匯出校讀表 CSV</button>${primary(n===5?'看六條對照':'下一條',''+(n===5?'reportRead()':'collate('+(n+1)+')'))}</div>
- <div class="spread"><small>紀錄僅留在本頁，重新整理前請匯出。</small><button class="cite" onclick="reportRead()">六條對照表</button></div></div>`)
- if(done)$('why').value=reasons[n]
- modal.scrollTop=scroll
-}
-function revise(v){
- if(initial[entry]===null)initial[entry]=v
- finalRead[entry]=v
- collate(entry,true)
- const choice=article.querySelector('.verdictChoices [aria-pressed=true]')
- choice?.focus({preventScroll:true})
- if(choice&&choice.getBoundingClientRect().bottom>modal.getBoundingClientRect().bottom-90)choice.scrollIntoView({block:'center'})
-}
-function resetNotes(){
- if(initial.some(x=>x!==null)&&!confirm('清除全部初判、覆核與筆記？如需保留，請先取消並匯出 CSV。'))return
- initial.fill(null);finalRead.fill(null);reasons.fill('');collate()
-}
-function reportRead(){
- const rows=pushes.map(([t,y,k,r,q,w,num],i)=>`<tr><th scope="row"><button class="cite" onclick="collate(${i})">${t}</button></th><td>${asText(initial[i])}</td><td>${initial[i]===null?'待讀':asText(trials[i][2])}</td><td>${asText(finalRead[i])}</td></tr>`).join('')
- openStudy(studyNav(1)+`<h2>六條對照</h2><p>點選時段可以回到原句。未作初判的條目暫不顯示 AI 試讀。</p><table class="report"><thead><tr><th>選文</th><th>初判</th><th>AI 試讀</th><th>覆核</th></tr></thead><tbody>${rows}</tbody></table><p>這六條材料的性質不同，命令中的推數不等於當天實際完成的次數。不能據此推算歷代親耕的平均值。</p><div class="loc"><button class="cite" onclick="method()">研究方法</button>${primary('匯出校讀表 CSV','exportNotes()')}</div>`)
-}
-function csvText(){
- const data=[['時段','年份或月令','體裁','來源','原句','對象','預載推數','我的判讀','編讀註釋','連結','初判','覆核','判讀依據','AI 試讀（預生成）','所據詞語','相關書影（旁證）'],
- ...pushes.map(([t,y,k,r,q,w,num,c],i)=>[t,y,k,refs[r][1],q,w,num,finalRead[i]===0?'存疑':finalRead[i]??'未判',c,fulltext(i),asText(initial[i]),asText(finalRead[i]),reasons[i],trials[i][1],trials[i][3],i<3?scanPage(sheets[i][0]):''])]
- const quote=x=>{let s=String(x);if(/^\s*[=+@\-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
- return '\uFEFF'+data.map(row=>row.map(quote).join(',')).join('\r\n')
-}
 function printView(n=0){
  const [page,year,source,where,text,how,box]=sheets[n]
  const nav=sheets.map((s,i)=>`<button aria-pressed="${n===i}" onclick="printView(${i})">${s[1]}</button>`).join('')
@@ -1370,12 +1479,12 @@ function show(html){modal.className="";article.innerHTML=html;if(!modal.open)mod
 function sources(local=false){
  const s=sites[selected]
  show(local?'<h2>'+s[0]+' · 出處</h2><p>對照資料時，可查閱與「'+s[4]+'」相關的段落。建築位置另見館圖辨位。</p>'+s[5].map(link).join('')+(selected===1?'<p>資料對始建和院址的記述各有側重。史書中的神倉與乾隆年間改動的院址，不能直接當作同一次營建。</p>':'')+'<button class="cite read" onclick="sources()">全部文獻與圖版</button>':
- '<h2>史料文獻</h2><h3>歷史地圖</h3><p>下列連結分別通往清代地圖的研究拼圖和民國地圖掃描件。可在北京外城南部尋找天壇，再向西對照先農壇。</p>'+link(3)+'<p class="hint">如連結失效，可依 ISBN 978-7-5402-6758-2 查找《北京文博文叢》該輯，以「先农坛与天坛对比图」定位。下列民國地圖另屬不同年代。</p>'+link(5)+'<h3>古籍與研究資料</h3>'+[8,9,10,4,11,0,1,2,6,7].map(link).join('')+'<h3>壇廟以後</h3>'+[12,13,14,15].map(link).join('')+'<h3>門名、井亭與祭器庫</h3>'+[16,17,18].map(link).join('')+link(19)+mapCopy()+'<button class="cite" onclick="method()">研究方法與 AI 使用</button><p></p><small>京華尋蹤 · 先農壇篇　V4.3</small><div class="loc"><button class="cite" onclick="printView(0)">古籍書影與出處</button><button class="cite" onclick="editions()">版本紀錄與初賽原版</button></div>')
+ '<h2>史料文獻</h2><h3>歷史地圖</h3><p>下列連結分別通往清代地圖的研究拼圖和民國地圖掃描件。可在北京外城南部尋找天壇，再向西對照先農壇。</p>'+link(3)+'<p class="hint">如連結失效，可依 ISBN 978-7-5402-6758-2 查找《北京文博文叢》該輯，以「先农坛与天坛对比图」定位。下列民國地圖另屬不同年代。</p>'+link(5)+'<h3>古籍與研究資料</h3>'+[8,9,10,4,11,0,1,2,6,7].map(link).join('')+'<h3>壇廟以後</h3>'+[12,13,14,15].map(link).join('')+'<h3>門名、井亭與祭器庫</h3>'+[16,17,18].map(link).join('')+link(19)+mapCopy()+'<button class="cite" onclick="method()">研究方法與 AI 使用</button><p></p><small>京華尋蹤 · 先農壇篇　V4.4</small><div class="loc"><button class="cite" onclick="printView(0)">古籍書影與出處</button><button class="cite" onclick="editions()">版本紀錄與初賽原版</button></div>')
 }
 function reading(){let [quote,note]=classics[selected];show('<h2>'+sites[selected][0]+' · 典籍對讀</h2><blockquote>「'+quote+'」</blockquote><small>《禮記·月令》，據《古今圖書集成》引文</small><p>'+note+'</p>'+link(4)+link(0)+'<h3>延伸閱讀</h3>'+primary('比較三推與四推','collate()')+[6,4,1].filter(i=>i!==selected).map(i=>'<button class="cite read" onclick="jump('+i+');reading()">'+sites[i][0]+'</button>').join(''))}
 function jump(i,t=era){era=Math.max(t,sites[i][6]);focusPlace(i)}
 function searchBox(){
- show('<h2>檢索史料</h2><p>依關鍵詞比對本站資料，支援「籍田」「藉田」「耤田」等異寫。結果為已編寫的摘錄，未使用生成式問答。</p><input type="search" id="q" placeholder="試試「四推」或「更衣」" aria-label="檢索史料"><section id="hits"></section>')
+ show('<h2>檢索史料</h2><p>依關鍵詞比對本站資料，支援「籍田」「藉田」「耤田」等異寫。結果為已編寫的摘錄，未使用生成式問答。</p><button class="pastLink" onclick="finder44($(\x27q\x27).value||undefined)">試用白話尋文　·　找十二段親耕原文 ↗</button><input type="search" id="q" placeholder="試試「四推」或「更衣」" aria-label="檢索史料"><section id="hits"></section>')
  $('q').oninput=results;results();$('q').focus()
 }
 const variants=Object.fromEntries([...'门厨东侧顶后辅学旧址楼张内墙廊对图尘网厅间车馆学校历体过头与'].map((c,i)=>[c,'門廚東側頂後輔學舊址樓張內牆廊對圖塵網廳間車館學校歷體過頭與'[i]]))
@@ -1538,7 +1647,7 @@ modal.addEventListener('keydown',e=>{
  }
 })
 function mapCopy(){return '<h3>導覽圖與實景</h3><p>三種視圖皆據 2026 年 12 月 27 日拍攝的館方當代導覽圖重繪。兩幅平面圖上北下南，立體圖請看指北針。依 8473 辨認院內建築，依 8519 銜接院牆與通道。院落分圖另參考 8475、8516。8473 將慶成宮單列，8519 畫出了聯通內壇的參觀通道。兩張總圖比例不同，線條與屋頂經簡化，不作測繪、導航或歷代復原之用。</p>'+['8473','8519','8475','8516'].map(id=>'<button class="panelLink" onclick="readPanel('+id+',true)"><span>'+id+'　'+panels[id][1]+'</span>↗</button>').join('')+'<p>地圖以今址作索引。時間軸改變文字與歷史名稱，不代表每座建築在所選年份都已存在。選取資料較晚的建築會切換到相應時期。樹木與色彩為裝飾。</p><p>五次探訪共 107 張照片。每張只計一次主題歸屬，另標同框建築。只有院落線索的照片保留在全院相冊。圖牌節述、作者辨認和文獻分列。檢索採用本機關鍵詞比對。</p>'}
-function mapInfo(){show('<h2>讀圖說明</h2><button class="cite" onclick="editions()">V4.3 · 版本紀錄與初賽原版</button><p>立體鳥瞰依現場照片與館牌繪製，台基高度、屋坡、柱距、配殿開間與樹木經簡化，不能作為歷史復原或尺寸依據。點「換向」可在西南、東南兩個視角之間切換。點屋頂或名稱放大院落並查閱實拍。點「館圖辨位」可查看這座建築在原圖上的位置。選擇左上角的院落可放大，點右下角的 ◎ 回到全圖。</p>'+mapCopy()+'<button class="cite" onclick="sources()">史料與歷史地圖</button>')}
+function mapInfo(){show('<h2>讀圖說明</h2><button class="cite" onclick="editions()">V4.4 · 版本紀錄與初賽原版</button><p>立體鳥瞰依現場照片與館牌繪製，台基高度、屋坡、柱距、配殿開間與樹木經簡化，不能作為歷史復原或尺寸依據。點「換向」可在西南、東南兩個視角之間切換。點屋頂或名稱放大院落並查閱實拍。點「館圖辨位」可查看這座建築在原圖上的位置。選擇左上角的院落可放大，點右下角的 ◎ 回到全圖。</p>'+mapCopy()+'<button class="cite" onclick="sources()">史料與歷史地圖</button>')}
 // Oblique drawing. Plan coordinates are shared with both flat maps.
 // Z values are graphic offsets, not estimated historical dimensions.
 function proj42(X,Y,Z=0,d=dir42){
@@ -2018,7 +2127,7 @@ function paint43(){
   const parallel=(ver43?[1,3,4,null,5,null]:[null,0,null,1,2,null])[step43]
   links+=link((parallel==null?'另讀':'對讀')+(ver43?'弘治':'順治')+'定儀','open43(0,'+(parallel??0)+','+(1-ver43)+')')
   links+=link('親耕五站圖錄','end43();tour(0)')
-  links+=link('三推還是四推？','end43();collate()')
+  links+=link('三推還是四推？','end43();collate('+(ver43?2:1)+')')
  }else if(school){
   if(step43===3)links+=link('滑動比較這十九天','end43();campus()')
   else links+=link('看十九天的變化','open43(2,3)')
@@ -2041,7 +2150,383 @@ for(const el of [page43,full43])el.addEventListener('keydown',e=>{
  if(el===page43)advance43(d);else zoomBy43(d)
 })
 
+// 2026-12-30. ChatGPT 依下列六條現有選文作第二次結構化試讀。
+// token = [底本字段, 語義, 可計推數或 null, 證據註解]。不把體裁或推斷寫入引文。
+const readings44=[
+ {context:'孟春之月，這一節按身分列出推數。',who:'天子明見於句中',scope:'禮文按身分定數，沒有記下某一年的親耕。',kind:'禮文',event:false,focus:3,
+ tokens:[['天子','主語',null,'本題只計天子。'],['三推','本次計入',3,'「三推」緊接天子。'],['三公','另起主語',null,'逗號後換成三公，數量要另列。'],['五推','另計三公',null,'五推歸三公。把整句的推數相加會得到八推，混合了兩組人。']]},
+ {context:'同段開頭寫「定耕耤儀」，以下按禮儀次序列舉動作。',who:'「帝」指行禮的皇帝',scope:'弘治元年所定儀程。這一段沒有交代某場典禮有否照辦。',kind:'定儀',event:false,focus:2,
+ tokens:[['帝秉耒','主語與動作',null,'皇帝手持耒，接着才列出動作的次數。'],['三推','本次計入',3,'這裏的三修飾推。'],['三反','返回動作',null,'「反」指返回，這三次不能再算作推。'],['訖','動作結束',null,'至此，推與反的動作完畢。']]},
+ {context:'同段先記「定歲仲春亥日行耕耤禮」，後文另列三王與九卿。',who:'「帝」明見於句中',scope:'順治十一年所定儀節。禮書說明如何行禮，單憑此句無法核實某一場的執行。',kind:'定儀',event:false,focus:1,
+ tokens:[['帝秉耒','主語與動作',null,'「帝」是持耒的人。《集成》引《大清會典》用「上」字，可另開書影對照。'],['三推','本次計入',3,'後段另寫三王五推、九卿九推。這兩組人的動作不算在皇帝名下。']]},
+ {context:'前文緊接「雍正二年，祭先農，行耕耤。」',who:'句中省主語，依年次與親耕語境推定為雍正帝',scope:'這一則敘述當次親耕。四推是根據兩段動作相加得出的讀法，原句沒有直接寫「四推」。',kind:'記事',event:true,focus:2,
+ tokens:[['三推','先做三推',3,'先記三次向前推犁。若只摘到這裏，就會漏記後面的動作。'],['畢','第一段結束',null,'「畢」結束的是前三推。後文仍有一個動詞。'],['加一推','再加一推',1,'「加」把額外的一推接在前三推之後。中間沒有另起主語，據此合計四推。']]},
+ {context:'上文記「乾隆三年，帝初行耕耤禮」，並提到六天前在豐澤園演耕。',who:'承接上文的「帝」，指乾隆帝',scope:'「屆日」把行四推繫於行禮當日。不能把此前的演耕也加進來，更不能推及整個乾隆朝。',kind:'記事',event:true,focus:0,
+ tokens:[['屆日','時間',null,'從典禮前的演練轉到正式行禮那天，這是判別記事的關鍵。'],['饗先農','祭祀',null,'先說祭先農，再說推犁，兩個動作各有對象。'],['行四推','本次計入',4,'原文直接寫出四推，無須如雍正二年那樣相加。']]},
+ {context:'同段載群臣以皇帝年高為由請罷親耕，未獲准許。',who:'承接乾隆帝親耕之議，發令者未在這句重述',scope:'三推是命令要求的數量。若要回答當天做了幾推，還需要記述當天行禮的材料。',kind:'命令',event:false,focus:0,
+ tokens:[['命','發出命令',null,'這個動詞限定了後文的性質。即使推數明確，仍未交代命令是否執行。'],['仍依古制','所據規範',null,'援引古制是下令的依據，這幾字本身沒有指明出自哪部典籍。'],['三推','命令所定',3,'三推可填入「文中推數」。若問「當天實行幾推」，這裏應當保留判斷。']]}
+]
+const text44=[
+ ...pushes.map(([date,year,k,ref,q],i)=>({date,year,ref,q,title:['天子與三公各推幾次','推與反如何分開','順治定下的推數','三推之後又加一推','演耕與正式行禮','依古制下令三推'][i]})),
+ {date:'弘治元年',year:'1488',ref:9,q:walk[0][5].replace(/。$/,''),title:'祭前到具服殿換衣',rit:[0,0]},
+ {date:'嘉靖十六年',year:'1537',ref:9,q:walk[1][5],title:'皇帝親耕，尚書先祭',station:1},
+ {date:'弘治元年',year:'1488',ref:9,q:rites43[0][4].q,title:'明代在外門觀耕',rit:[4,0]},
+ {date:'順治十一年',year:'1654',ref:10,q:rites43[1][2].q,title:'清代登台觀耕',rit:[2,1]},
+ {date:'順治十一年',year:'1654',ref:10,q:walk[3][5],title:'農夫完成餘下的耕作',rit:[4,1]},
+ {date:'順治十一年',year:'1654',ref:10,q:rites43[1][5].q,title:'秋收以後穀物入倉',rit:[5,1]}
+]
+// 由 ChatGPT 按每段意思撰寫的白話訓練例，不作古籍引文或使用者紀錄。
+const examples44=[
+ ['天子和三公各耕幾下','月令給不同身分分幾推','五推輪到哪一群人','三公和皇帝的數能相加嗎','孟春禮記怎麼規定'],
+ ['皇帝推犁又往回走','弘治的三反是什麼意思','返回時也要計算嗎','向前和折返各有幾次','明代推犁的來回次數'],
+ ['順治定儀皇帝扶犁幾次','清初持耒要推幾下','順治十一年的親耕規定','清朝最早這條說皇帝三推','清初皇帝拿著農具耕田'],
+ ['雍正耕完又多加一次','原來三下後來多推一下','雍正二年有沒有額外一推','三次之後再推一次是多少','多做一下怎麼算'],
+ ['乾隆第一次正式耕作幾推','乾隆三年行禮四推','豐澤園演練與正式典禮','預演六天後當日耕幾下','哪一條直接記了四次'],
+ ['乾隆下令恢復舊制','按照古代規矩改回三次','命令能證明真的執行了嗎','乾隆三十七年群臣勸停親耕','年紀大了仍要按古禮'],
+ ['祭祀前換上禮服','皇帝在哪裏更衣','衣服在哪座殿裏換','具服殿有什麼用','祭先農穿什麼衣冠'],
+ ['哪個官員代替皇帝先祭','明代戶部尚書主祭','嘉靖十六年誰祭先農','皇帝沒有親自祭祀嗎','大臣代祭是什麼時候'],
+ ['明朝皇帝坐在門口觀看','弘治看群臣耕作的位置','外門能定位嗎','有觀耕台以前在哪看','明代面朝南坐在何處'],
+ ['清朝皇帝上台看大臣耕田','順治的觀耕台在哪','看王公耕作時坐在哪裏','登上高台朝南看','耤田北面的台子有什麼用'],
+ ['剩下的工作交給誰做','農民最後把地耕完','皇帝走後誰收尾','終畝是什麼意思','農夫完成其餘的耕作'],
+ ['收成存到哪裏','秋天糧食放入倉庫','收穫的穀物拿去祭祀','神倉用來儲存什麼','秋收後如何準備祭品']
+]
+// 開發例和測試碼一併公開；分數不作獨立盲測的準確率。
+const demo44=[
+ ['誰把剩下的田耕完？',10],['多推一下是誰？',3],['走回來算不算一次？',1],
+ ['秋天收來的糧食放哪兒？',11],['誰代皇帝去祭？',7],['換衣服的地方',6],
+ ['天子和三公分別幾推？',0],['清初扶犁的規矩',2],['登台看人耕田',9],
+ ['明代坐在哪裏看？',8],['乾隆哪次先預演？',4],['回到古制是哪道旨意？',5],['皇帝多推了一下',3]
+]
+
+// 本機多項式樸素貝葉斯。每條選文作為一類，等先驗，字與相鄰字對作特徵。
+const variant44=Object.fromEntries('谁誰 么麼 里裏 这這 来來 复復 规規 该該 让讓 话話 与與 粮糧 几幾 个個 吗嗎 术術 换換 还還 亲親 旧舊 为為 户戶 镜鏡 开開 储儲 农農 谷穀 头頭 摄攝 额額 单單 过過 举舉 问問 着著 观觀 内內 臺台 书書 仓倉 库庫 处處 数數 时時 实實 证證 执執 会會 说說 庆慶 东東 节節 进進 后後 预預 练練 终終 却卻 阶階 总總 点點 宫宮 乐樂 仅僅 关關 习習 亩畝 礼禮 绩績 纳納 贮貯 体體 无無 选選 纪紀 华華 门門 岁歲 币幣 诏詔 余餘 样樣 临臨 测測 传傳 间間 帮幫 别別 给給 对對 从從 验驗 万萬 轮輪 议議 谕諭 确確 裡裏 备備 获獲 园園'.split(' ').map(p=>[p[0],p[1]]))
+const clean44=s=>Array.from(s.replace(/[^\u3400-\u9fff0-9]/g,'')).map(x=>variant44[x]||x).join('')
+function terms44(text){
+ const seq=clean44(text),v=[]
+ for(let i=0;i<seq.length;i++){
+   if(!'的了一是嗎麼誰幾個在能也我問有和於給把怎哪何為什要過不呢啊請就與後到得去作上下著可'.includes(seq[i]))v.push(seq[i])
+   if(i)v.push(seq.slice(i-1,i+1))
+ }
+ return v
+}
+let teaches44=[],model44=null
+function fit44(extra=[]){
+ const vocab=new Set(),buckets=text44.map((item,i)=>{
+   const count=new Map(),samples=[item.q,...examples44[i],...extra.filter(e=>e.id===i).map(e=>e.s)]
+   let total=0
+   for(const s of samples)for(const word of terms44(s)){
+      vocab.add(word);count.set(word,1+(count.get(word)||0));total++
+   }
+   return {count,total}
+ })
+ const weights=new Map(),alpha=.3
+ for(const w of vocab){
+   const v=buckets.map(b=>Math.log(((b.count.get(w)||0)+alpha)/(b.total+alpha*vocab.size)))
+   // 所有類別減去同一常數，只改變顯示基準，不改變排序。
+   const mean=v.reduce((a,b)=>a+b,0)/v.length
+   weights.set(w,v.map(x=>x-mean))
+ }
+ return {weights,buckets}
+}
+function rank44(text,model=model44){
+ const f=terms44(text).filter(x=>model.weights.has(x))
+ if(!f.length)return []
+ const rs=text44.map((doc,i)=>{
+   const score=f.reduce((n,w)=>n+model.weights.get(w)[i],0)
+   const hits=Array.from(new Set(f)).filter(w=>model.buckets[i].count.has(w)&&model.weights.get(w)[i]>0).sort((a,b)=>model.weights.get(b)[i]-model.weights.get(a)[i])
+   return {i,score,hits}
+ }).filter(z=>z.hits.length&&z.score>0).sort((a,b)=>b.score-a.score||a.i-b.i)
+ return rs
+}
+function raw44(text){
+ const v=clean44(text)
+ return v?text44.map((d,i)=>({i,q:clean44(d.q)})).filter(d=>d.q.includes(v)):[]
+}
+model44=fit44()
+const baseline44=fit44()
+const totals44=(i)=>{
+ const matches=Array.from(pushes[i][4].matchAll(/([一二三四五六七八九])推/g),m=>'〇一二三四五六七八九'.indexOf(m[1]))
+ const parts=readings44[i].tokens.map(t=>t[2]).filter(v=>v!=null)
+ return {first:matches[0],all:matches.reduce((a,b)=>a+b,0),ai:parts.reduce((a,b)=>a+b,0),parts,matches}
+}
+
+// 可追溯的兩層判讀。保留初判、覆核及是否採為當次記事三項，各自獨立。
+const opened44=Array(6).fill(false),scope44=Array(6).fill(null),keys44=readings44.map(r=>r.focus)
+const proof44=['存疑','可以','不足']
+const esc44=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const fmt44=n=>n===null?'未判':n===0?'存疑':n+' 推'
+const label44=n=>['月令','弘治元年','順治十一年','雍正二年','乾隆三年','乾隆三十七年'][n]
+const pos44=i=>String(i+1).padStart(2,'0')
+const source44=i=>refs[text44[i].ref][1]
+const url44=i=>refs[text44[i].ref][2]+'#:~:text='+encodeURIComponent(text44[i].q)
+const view44=(tab,markup)=>{
+ const heads=['推數校讀','白話尋文','六條對照','研究方法']
+ const nav=heads.map((h,j)=>`<button aria-pressed="${tab===j}" onclick="${['collate()','finder44()','reportRead()','method()'][j]}">${h}</button>`).join('')
+ show(`<div class="top44"><b>先農壇　／　史料研讀</b><div>${nav}</div></div><div class="inside44">${markup}</div>`)
+ modal.className='study lab44';modal.scrollTop=0
+}
+function act44(fn,label,attrs=''){return `<button type="button" onclick="${fn}" ${attrs}>${label}</button>`}
+const btn44=(fn,label,on)=>act44(fn,label,`aria-pressed="${on}"`)
+function numbers44(i){
+ const {first,all,ai,parts,matches}=totals44(i)
+ const out=(label,v,expr,tip)=>`<div><span>${label}</span><span>${expr.length>1?expr.join(' + ')+' = ':''}<b>${v} 推</b></span></div>`
+ return `<div class="math44">${out('只取第一個推數',first,[first])}${out('所有「推」相加',all,matches)}${out('依 AI 標註計入',ai,parts)}</div>`
+}
+function phrase44(i,done){
+ const q=pushes[i][4],r=readings44[i]
+ if(!done)return q
+ let at=0,html=''
+ r.tokens.forEach(([tok,role],k)=>{
+   const start=q.indexOf(tok,at)
+   html+=q.slice(at,start)+act44('selectWord44('+k+')',tok,`aria-pressed="${k===keys44[i]}" aria-label="${tok} · ${role}"`)
+   at=start+tok.length
+ })
+ return html+q.slice(at)
+}
+function explain44(i){
+ const [tok,role,v,note]=readings44[i].tokens[keys44[i]]
+ return `<b>${tok}　·　${role}${v==null?'':'　+'+v}</b><p>${note}</p>`
+}
+function selectWord44(k){
+ keys44[entry]=k
+ article.querySelectorAll('.quote44 button').forEach((b,j)=>b.setAttribute('aria-pressed',k===j))
+ $('token44').innerHTML=explain44(entry)
+}
+function record44(next){
+ const values=[3,4,0].map(v=>btn44(next+'('+v+')',fmt44(v),finalRead[entry]===v)).join('')
+ return `<div class="pick44" role="group" aria-label="選擇推數">${values}</div>`
+}
+const prompt44='按選文和所標時段，切分主語、動作與數量。逐項判斷哪些推數屬天子。分清禮文、定儀、記事與命令，指出能否支持當次實行的推數，標明省略及推定。'
+function collate(n=entry,stay=false){
+ const offset=stay?modal.scrollTop:0
+ entry=n
+ const [when,y,genre,ref,q,who,num,comment]=pushes[n],r=readings44[n],done=opened44[n]
+ const reviewed=finalRead.filter((v,j)=>v!=null&&scope44[j]!=null).length
+ const nav=pushes.map(([l,yr],j)=>btn44('collate('+j+')',`<small>${yr}${finalRead[j]!=null&&scope44[j]!=null?' ✓':''}</small>${label44(j)}`,n===j)).join('')
+ const orig=`<div class="original44">
+    <div class="kicker44">${source44(n)}　／　${when}</div>
+    <div class="quote44">${phrase44(n,done)}</div>
+    ${done?`<small>點按原文字詞，查看 AI 如何標註。</small><div class="explain44" id="token44" aria-live="polite">${explain44(n)}</div>`:''}
+    <p class="context44"><b>上下文</b>　${r.context}</p>
+    <div class="row44"><a href="${url44(n)}" target="_blank" rel="noopener noreferrer">轉錄全文 ↗</a>
+     ${n<3?act44('printView('+n+')','對照《集成》書影 ↗'):act44('mapGo43(6)','耤田今址 ↗')}
+     ${n===1||n===2?act44('open43(0,'+(n===1?'3,0':'1,1')+')','進入禮序 ↗'):''}
+    </div>
+    ${done?`<details><summary>比較早期版本的讀法</summary><p><b>V3.5 編讀</b>　${who}，${num} 推。${comment}</p><p><b>V4.3 AI 試讀</b>　${trials[n][1]}</p><small>兩版資料曾用於本次編寫，無法作為獨立驗證。</small></details>`:''}
+  </div>`
+ const guide=`<div class="decision44"><div class="kicker44">第一步　／　先讀原文</div><h3>文中給天子記了幾推？</h3>
+   <p>先判斷文字中的數量。再看這句能否證明，當天確實按這個數量耕了田。</p>
+   ${record44('first44')}
+   <div class="skip44">${act44('first44(null)','略過初判，直接看 AI 標註 ↗')}</div>
+   <small>ChatGPT 在製作時標註選文，網頁依標註計算。可保留自己的不同判斷。</small></div>`
+ const final=done?`<div class="decision44"><div class="kicker44">AI 試讀　／　製作時生成</div>
+     ${numbers44(n)}
+     <p class="short44"><b>${r.kind}</b>　${r.who}。${r.scope}</p>
+     <h3>你的覆核</h3>
+     <div class="check44"><span>文中推數　<small>初判${initial[n]===null?'已略過':' '+fmt44(initial[n])}</small></span>${record44('revise')}</div>
+     <div class="check44"><span>能據此判定當天實行的推數嗎？</span><div class="pick44">${[1,2,0].map(k=>btn44('decide44('+k+')',proof44[k],scope44[n]===k)).join('')}</div></div>
+     <div id="saved44" role="status"></div>
+     <label for="why">判讀依據 <small>選填</small></label>
+     <textarea id="why" rows="2" maxlength="500" placeholder="哪個字使你改變或保留判斷？" oninput="reasons[entry]=this.value"></textarea></div>`:''
+ view44(0,`<div class="heading44"><h2>三推，還是四推？</h2><small id="progress44">已覆核 ${reviewed} / 6</small></div>
+   <div class="dates44">${nav}</div>
+   <div class="columns44">${orig}${done?final:guide}</div>
+   <div class="foot44"><div class="row44">${act44('finder44()','用白話找古文 ↗')}${act44('reportRead()','查看六條對照')}${act44('exportNotes()','匯出 CSV')}</div>
+   ${act44(n===5?'reportRead()':'collate('+(n+1)+')',n===5?'查看對照 →':'下一條 →','class="solid44"')}</div>
+   <small>筆記只留在本頁，重新整理前請匯出。影印書頁只作旁證。</small>`)
+ if(done){$('why').value=reasons[n];feedback44()}
+ modal.scrollTop=offset
+}
+function first44(v){
+ if(opened44[entry])return
+ initial[entry]=v;opened44[entry]=true;collate(entry)
+ const focus=article.querySelector('.quote44 [aria-pressed=true]')
+ focus?.focus({preventScroll:true})
+}
+function feedback44(){
+ const n=entry,r=readings44[n],a=scope44[n],v=finalRead[n],msg=[]
+ if(v!=null&&v!==totals44(n).ai)msg.push(v===0?'推數存疑。':'推數與 AI 試讀不同。')
+ if(a!=null&&a!==(r.event?1:2))msg.push(a===0?'實行與否存疑。':'對記事的判斷不同。')
+ $('saved44').textContent=(v==null||a==null?'請分別覆核數量和證據。':'已記下兩項覆核。')+msg.join('')
+ $('progress44').textContent='已覆核 '+finalRead.filter((x,i)=>x!=null&&scope44[i]!=null).length+' / 6'
+ const mark=article.querySelector('.dates44 [aria-pressed=true] small')
+ mark.textContent=pushes[n][1]+(v!=null&&a!=null?' ✓':'')
+}
+function set44(group,arr,v,order){
+ arr[entry]=v
+ const row=article.querySelectorAll('.check44')[group]
+ row.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',order[j]===v))
+ feedback44()
+}
+function revise(v){set44(0,finalRead,v,[3,4,0])}
+function decide44(v){set44(1,scope44,v,[1,2,0])}
+function resetNotes(){
+ if(opened44.some(Boolean)&&!confirm('清除六條初判、覆核及筆記？白話尋文的訓練例會保留。'))return
+ initial.fill(null);finalRead.fill(null);reasons.fill('');opened44.fill(false);scope44.fill(null)
+ readings44.forEach((r,i)=>keys44[i]=r.focus);collate()
+}
+function reportRead(){
+ const rows=pushes.map(([t,y],i)=>{
+  const v=totals44(i),r=readings44[i]
+  return `<tr><th scope="row">${act44('collate('+i+')',label44(i)+' ↗')}<small>${r.kind}　${y}</small></th>
+   <td>${v.first}</td><td>${v.all}</td><td class="ai44">${v.ai}</td><td>${r.event?'可':'不足'}</td>
+   <td>${initial[i]===null?(opened44[i]?'略過':'—'):fmt44(initial[i])}</td><td>${finalRead[i]===null?'—':fmt44(finalRead[i])}</td><td>${proof44[scope44[i]]||'—'}</td></tr>`
+ }).join('')
+ const rec=readings44.flatMap((r,i)=>r.event?[label44(i)]:[])
+ const mine=scope44.flatMap((s,i)=>s===1?[label44(i)]:[])
+ const count=scope44.filter(s=>s!=null).length
+ view44(2,`<div class="heading44"><h2>哪些能算作當次記事？</h2>${act44('exportNotes()','匯出校讀表 CSV ↓','class="solid44"')}</div>
+ <p>依預先生成的標註，只有<b>${rec.join('、')}</b>兩條敘述了當次推數，兩條都讀作四推。一條需要相加，一條直接寫明。</p>
+ <div class="scroll44" tabindex="0" role="region" aria-label="六條校讀對照，可左右捲動"><table class="table44">
+ <thead><tr><th rowspan="2">選文</th><th colspan="2">機械計數</th><th colspan="2">AI 標註</th><th colspan="3">我的判讀</th></tr>
+ <tr><th>首數</th><th>相加</th><th>推數</th><th>記事？</th><th>初判</th><th>覆核</th><th>記事？</th></tr></thead>
+ <tbody>${rows}</tbody></table></div>
+ <small>數量單位為推。破折號表示尚未判讀。點選時段可回到原文。</small>
+ <p><b>我的選擇</b>　${count?('已判斷 '+count+' 條的證據性質，'+(mine.length?'其中可據以判定當次推數的有'+mine.join('、')+'。':'暫無選為當次記事的條目。')):'尚未覆核證據性質。可先選雍正二年或乾隆三十七年。'}</p>
+ <p>只取首數，雍正二年少了一推。全部相加，天子與三公會合成八推。至於乾隆三十七年，三種算法都得三，卻仍然只是一道命令。這六條選文無法代表整個朝代。</p>
+ <div class="foot44"><div class="row44">${act44('resetNotes()','清除校讀紀錄')}${act44('method()','方法與資料 ↗')}</div>${act44('collate()','返回校讀 →','class="solid44"')}</div>`)
+}
+function csvText(){
+ const table=[['時段','年份或月令','選文性質','來源','引文','連結','上下文提示','只取首數','所有推數相加','AI標註計算','主語與推定','AI標註字段（預生成）','能否判定當次推數（AI）','證據限制','我的初判','我的覆核','能否判定當次推數（我）','判讀依據','V3.5編讀','V4.3試讀','《集成》旁證'],
+ ...pushes.map(([t,y,k,ref,q,w,num,c],i)=>{
+   const r=readings44[i],v=totals44(i)
+   return [t,y,k,refs[ref][1],q,fulltext(i),r.context,v.first,v.all,v.ai,r.who,JSON.stringify(r.tokens),r.event?'可以':'不足',r.scope,opened44[i]&&initial[i]===null?'略過':fmt44(initial[i]),fmt44(finalRead[i]),proof44[scope44[i]]||'未判',reasons[i],c,trials[i][1],i<3?scanPage(sheets[i][0]):'']
+ })]
+ const quote=x=>{let s=String(x);if(/^[\s\u200B-\u200F]*[=+@\-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
+ return '\uFEFF'+table.map(row=>row.map(quote).join(',')).join('\r\n')
+}
+
+let query44=demo44[0][0],history44=[],news44='',exact44=false
+const title44=i=>text44[i].date+' · '+text44[i].title
+const compact44=i=>text44[i].date+'「'+text44[i].q+'」'
+function goText44(i){
+ const d=text44[i]
+ if(i<6)return collate(i)
+ if(d.rit)return open43(0,d.rit[0],d.rit[1])
+ tour(d.station)
+}
+function finder44(q){
+ if(q!==undefined){query44=String(q).slice(0,90);exact44=false;news44=''}
+ view44(1,`<div class="heading44"><h2>白話尋文</h2>${act44('verify44()','查看檢索實驗 ↗')}</div>
+ <p class="intro44">用今天的說法找古文。瀏覽器裏的小型分類模型只排列十二條選文，原文請逐條核對。</p>
+ <form class="ask44" onsubmit="event.preventDefault();seek44()">
+ <input type="search" maxlength="90" id="ask44" aria-label="輸入白話或引文" placeholder="想找哪一段親耕記載？" autocomplete="off" oninput="stale44()">
+ <button type="submit" class="solid44">尋文</button></form>
+ <div class="samples44"><small>試一試</small>${[0,12,3].map(i=>act44('demoQ44('+i+')',demo44[i][0])).join('')}</div>
+ <div id="list44"></div>
+ <div class="foot44"><div class="row44">${act44('method()','模型與史料來源 ↗')}${act44('tour()','親耕五站 ↗')}</div>${act44('collate()','返回推數校讀 →')}</div>`)
+ $('ask44').value=query44;results44()
+}
+function stale44(){
+ if($('ask44').value.trim()!==query44)$('list44').innerHTML='<p role="status">按「尋文」或回車鍵查找新句子。</p>'
+ else results44()
+}
+function demoQ44(i){$('ask44').value=demo44[i][0];seek44()}
+function seek44(){
+ query44=$('ask44').value.trim()
+ news44='';exact44=false;results44()
+}
+function mode44(v){exact44=v;results44()}
+function add44(i){
+ if(!query44||!terms44(query44).length||!text44[i])return
+ const a=rank44(query44),prev=teaches44.find(t=>clean44(t.s)===clean44(query44))
+ if(prev&&prev.id===i)return
+ history44.push(teaches44)
+ teaches44=teaches44.filter(t=>t!==prev).concat({s:query44,id:i})
+ model44=fit44(teaches44)
+ const b=rank44(query44)
+ const pos=rs=>rs.some(t=>t.i===i)?'第 '+(rs.findIndex(t=>t.i===i)+1)+' 位':'未入選'
+ news44='已按你的選擇重訓。「'+text44[i].q+'」由'+pos(a)+'變為'+pos(b)+'。同一句已用於訓練，此次排序只展示學習效果。'
+ exact44=false;results44()
+}
+function undo44(){
+ if(!history44.length)return
+ teaches44=history44.pop();model44=fit44(teaches44)
+ news44='已撤銷上一次更正，重新排列選文。';results44()
+}
+function training44(){
+ if(!teaches44.length)return
+ if(!confirm('重設白話尋文模型？將移除本頁新增的例句，保留校讀筆記。'))return
+ teaches44=[];history44=[];model44=baseline44;news44='已還原初始模型。';results44()
+}
+function results44(){
+ const plain=clean44(query44)
+ if(!plain){$('list44').innerHTML='<p role="status">請輸入中文關鍵詞或短句。</p>';return}
+ const ranking=rank44(query44),raw=raw44(query44),list=exact44?raw:ranking.slice(0,3)
+ const challenge=plain===clean44(demo44[12][0])&&!teaches44.length&&!exact44
+ const weak=ranking.length&&ranking[0].hits.length===1&&ranking[0].hits[0].length<2
+ const options=text44.map((d,i)=>`<option value="${i}">${pos44(i)}　${title44(i)}</option>`).join('')
+ const res=list.map(({i,hits},k)=>{
+  const d=text44[i],used=teaches44.some(t=>clean44(t.s)===plain&&t.id===i)
+  return `<div class="hit44"><div class="order44">${pos44(k)}</div>
+  <div><small>${source44(i)}　／　${d.date}</small>
+  <button class="excerpt44" onclick="goText44(${i})">${d.q}　↗</button>
+  <span>${d.title}</span>
+  ${exact44?'':`<details><summary>相關字詞　${esc44(hits.slice(0,4).join('、'))}</summary>
+  <p>模型在這一類的訓練文字中學到這些字或字對。字詞可能只出現在白話例句裏。</p>
+  <p><b>白話訓練例</b>　${examples44[i].join('　／　')}</p>
+  ${teaches44.filter(t=>t.id===i).map(t=>`<p>本頁新增　${esc44(t.s)}</p>`).join('')}</details>`}
+  </div><div class="hitOps44">${act44('goText44('+i+')',i<6?'逐字校讀 →':'看禮儀背景 →')}
+  <a target="_blank" rel="noopener noreferrer" href="${url44(i)}">轉錄全文 ↗</a>
+  ${exact44?'':act44('add44('+i+')',used?'已加入訓練':'用這條重訓',used?'disabled':'')}</div></div>`
+ }).join('')
+ $('list44').innerHTML=`<div class="findTabs44">${btn44('mode44(false)','模型推薦',!exact44)}${btn44('mode44(true)','原句包含　'+raw.length,exact44)}<small>本頁新增 ${teaches44.length} 例</small></div>
+ <div role="status" class="status44">${news44|| (exact44?'略去標點並統一常見繁簡字後，比對連續文字。':challenge?'這是一個誤排例。先看前兩條，找出哪句有「多推」的意思，再用那條重訓。':weak?'只有零散用字相近，可能無關。請補充動作或人物。':'按字詞關聯列出最多三條。可點選原文，或把這句白話配給更合適的選文。')}</div>
+ ${teaches44.length?`<div class="row44">${act44('undo44()','撤銷上一次')}${act44('training44()','重設模型')}</div>`:''}
+ ${res||`<p>${exact44?'十二條選文中沒有連續相同的文字。可切回「模型推薦」，嘗試查找相關段落。':'找不到足夠線索。可試「終畝」「更衣」或「多推一下」。'}</p>`}
+ ${!exact44&&terms44(query44).length?`<details class="choose44"><summary>想找的選文不在上面？從十二條中指定</summary>
+ <div><select id="assign44" aria-label="指定對應選文">${options}</select>${act44("add44(+$('assign44').value)",'用所選條目重訓')}</div></details>`:''}
+ <small class="privacy44">重訓只改變本頁的推薦順序，不會改寫史料。輸入留在瀏覽器內，重新整理即清除。</small>`
+}
+function bench44(){
+ return demo44.map(([q,id])=>{
+  const list=rank44(q,baseline44).map(x=>x.i).slice(0,3)
+  return {q,id,list,first:list[0]===id,top3:list.includes(id)}
+ })
+}
+function verify44(){
+ const rows=bench44(),k=rows.filter(r=>r.first).length,j=rows.filter(r=>r.top3).length
+ view44(3,`<div class="heading44"><h2>模型會把哪一句排錯？</h2>${act44('finder44()','返回尋文 ↗')}</div>
+ <p>固定使用初始模型。${rows.length} 條開發示例中，預設目標有 ${k} 條排第一，${j} 條排在前三。目標由 ChatGPT 隨題擬定，例句與訓練材料來源相近。這組結果只供檢查程式，無法估計新問題的準確率。</p>
+ <p>「皇帝多推了一下」的重點在「多」，但「皇帝」也在清初的訓練例中反覆出現。點下方問題可以親自更正，這張表保留更正前的排序。</p>
+ <div class="scroll44"><table class="table44 experiment44"><thead><tr><th>白話例句</th><th>預設目標</th><th>初始首選</th><th>目標名次</th></tr></thead>
+ <tbody>${rows.slice().sort((a,b)=>Number(a.first)-Number(b.first)).map(r=>`<tr><th>${act44('finder44(demo44['+rows.indexOf(r)+'][0])',r.q+' ↗')}</th><td>${compact44(r.id)}</td><td>${r.list.length?compact44(r.list[0]):'未入選'}</td><td>${r.top3?r.list.indexOf(r.id)+1:'前三以外'}</td></tr>`).join('')}</tbody></table></div>
+ <div class="foot44">${act44('method()','研究方法 ↗')}${act44('bundle44()','下載實驗資料 JSON ↓','class="solid44"')}</div>`)
+}
+function bundle44(){
+ const meta={version:'京華尋蹤 V4.4',source:'本版 ChatGPT 預生成標註與白話例句。引文按電子轉錄本選錄，並非獨立校本。',guide:prompt44,
+ fields:['引文片段','語義','計入推數，null 表示不計','註解'],annotation:readings44,
+ texts:text44.map((d,i)=>({id:i,...d,cite:source44(i),url:url44(i),examples:examples44[i]})),sample:bench44(),
+ model:'多項式樸素貝葉斯，等先驗，α=0.3。編號從 0 起算。只含初始模型，不含使用者輸入。',variants:variant44,
+ code:[clean44,terms44,fit44,rank44].map(f=>f.toString())}
+ const url=URL.createObjectURL(new Blob([JSON.stringify(meta,null,2)],{type:'application/json'}))
+ const a=document.createElement('a');a.href=url;a.download='Jinghua-V4.4-Corpus.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+function method(){
+ view44(3,`<div class="heading44"><h2>從原句到判讀</h2>${act44('bundle44()','下載實驗資料 JSON ↓')}</div>
+ <div class="methods44">
+ <section><span>01　／　製作時</span><h3>ChatGPT 標註史料</h3>
+ <p>《禮記》〈月令〉、《明史》卷四十九及《清史稿》卷八十三各有不同的敘事目的。這裏從三部書選出六條涉及天子推數的文字，逐句標明主語、動作、數量和證據限制。</p>
+ <p><b>可重做的標註指令</b>　${prompt44}</p>
+ <p>AI 參考了已有選文和前版註釋。註解已寫入網頁，可對照原文修訂你自己的結論。初判與覆核即使一致，也不能證明 AI 一定正確。</p></section>
+ <section><span>02　／　瀏覽時</span><h3>程式按標註計數</h3>
+ <p>兩種簡單規則分別讀取第一個「數字＋推」，以及相加全部同類數字。第三種方法只加總 AI 標為屬於天子的推數。比較三個結果，再判斷選文是在敘述某次行動，還是在規定怎麼做。</p>
+ <p>校讀表分別記下你的初判、覆核和依據。六條是為了比較而選取的例子，不能用來計算歷代平均推數。</p>${act44('reportRead()','查看六條對照 ↗')}</section>
+ <section><span>03　／　白話尋文</span><h3>瀏覽器訓練檢索模型</h3>
+ <p>十二段引文各為一類。每類使用一段原文和五條由 ChatGPT 擬寫的白話例句。模型只學這些文字，沒有連接線上生成服務。你可以把自己的一句白話配給其中一段原文，讓模型即時重新計算。</p>
+ <details><summary>怎樣決定次序？</summary><p>先去除標點並統一部分繁簡字，取單字與相鄰字對，略去部分常見單字。多項式樸素貝葉斯模型採相等先驗與 0.3 加法平滑。各字詞的類別對數機率減去十二類均值後相加，只展示總和為正且有正向匹配的前幾條。未見過的字詞不參與排序。</p><p>模型只能找相近的用字，可能誤解語意。「原句包含」另做連續文字檢索。重新整理會清除本頁新增的訓練例。</p></details>
+ ${act44('verify44()','檢查開發示例與誤排 ↗')}</section>
+ <section><span>04　／　回到材料</span><h3>轉錄、書影與今址</h3><p>引文依維基文庫電子轉錄。三頁《古今圖書集成》是旁證，所引典籍和頁序各有說明。「帝藉」與「帝籍」的異寫保留在各自的材料中。今址圖參照博物館導覽圖，由 AI 協助以程式重繪，只用於辨位。</p>
+ <div class="sources44">${[8,9,10,11].map(j=>sourceAt(j,({8:'孟春、季秋',9:'弘治、嘉靖',10:'順治至乾隆',11:'圖卷與空間'})[j])).join('')}</div>
+ ${act44('printView(0)','查看三頁書影 ↗')}　${act44('sources()','全部史料 ↗')}</section></div>
+ <div class="foot44"><small>JSON 包含最初的引文、標註、訓練例、開發示例和演算法，不含你的輸入。個人筆記可另存為 CSV。</small>${act44('collate()','開始校讀 →','class="solid44"')}</div>`)
+}
+
 function fieldLink(){
+ if(location.hash==='#findtext')return finder44()
+ if(location.hash==='#evidence')return reportRead()
+ if(location.hash==='#method')return method()
+
  const deep43=['#ritual','#years','#school'].indexOf(location.hash)
  if(deep43>=0)return open43(deep43,0,0)
 
@@ -2143,7 +2628,7 @@ body:has(#folio[open]){overflow:hidden}
 <div class="caption"><span class="where" aria-live="polite">太歲殿 · 簷下落日</span><button class="switch" aria-label="上一幅實景" onclick="changeShot(-1)">←</button><span class="count">01 / 03</span><button class="switch" aria-label="下一幅實景" onclick="changeShot(1)">→</button></div>
 <div class="footlinks">
 <button class="topic" onclick="goIn('walk')"><em>01</em>親耕禮序<small>對讀明清定儀</small><span>↗</span></button>
-<button class="topic" onclick="goIn('study')"><em>02</em>三推還是四推？<small>與 AI 校讀</small><span>↗</span></button>
+<button class="topic" onclick="goIn('study')"><em>02</em>三推還是四推？<small>AI 校讀與白話尋文</small><span>↗</span></button>
 <button class="topic" onclick="goIn('campus')"><em>03</em>育才舊址<small>四組實地對照</small><span>↗</span></button>
 </div></div></dialog>
 <script>
