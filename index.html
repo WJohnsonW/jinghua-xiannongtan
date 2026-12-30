@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>京華尋蹤 · 先農壇篇 · V4.2</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>京華尋蹤 · 先農壇篇 · V4.3</title>
 <style>
 *{box-sizing:border-box}body{--red:#a33824;--line:#d8cdb7;--paper:#fbf7eb;margin:0;background:var(--paper);color:#312d23;font-family:"Songti TC","Noto Serif CJK TC",SimSun,serif}button,select,input{font:inherit;color:inherit;cursor:pointer;background:none;border:none}button:hover,a,button.active{color:var(--red)}header,nav,footer,main,.search{display:flex;align-items:center}header{height:78px;padding:0 3%;border-bottom:1px solid var(--line);gap:16px}.seal{background:var(--red);color:white;font:15px/1 serif;padding:5px;outline:1px solid #fbf7eb;outline-offset:-3px;border-radius:4px}strong{font-size:29px;letter-spacing:4px}header>span{border-left:1px solid var(--line);padding-left:18px;letter-spacing:3px}nav{margin:auto;gap:3vw;height:100%}nav button{height:100%;letter-spacing:2px;padding:0 3px}nav .active{border-bottom:3px solid}.search{gap:12px;border:1px solid #bcae94;border-radius:5px;padding:10px 16px;font-size:14px}i{width:15px;height:15px;border:1.7px solid;border-radius:50%;position:relative}i:after{content:'';position:absolute;width:7px;height:2px;background:currentColor;transform:rotate(45deg);bottom:-2px;right:-5px}
 main{align-items:stretch;height:max(570px,calc(100dvh - 222px))}#map{overflow:hidden;position:relative;flex:1;background:#e6d9b8;touch-action:none;cursor:grab}#world{position:absolute;inset:0;user-select:none}#world img{width:100%;height:100%;display:block}#pins button{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;background:#fff9e8;border:1px solid #725e39;box-shadow:0 3px 10px #37231140;border-radius:4px;padding:7px 12px;letter-spacing:2px;font-weight:bold;font-size:17px}#pins button:before{content:'';position:absolute;left:50%;top:100%;height:20px;border-left:2px solid #6e4222}#pins button:after{content:'';position:absolute;left:50%;top:calc(100% + 15px);transform:translateX(-43%);border-radius:50%;background:#a93821;border:2px solid white;width:10px;height:10px;box-shadow:0 0 0 4px #96331555}#pins .chosen{color:white;background:var(--red);border-color:#852918;z-index:1}#pins .chosen:after{box-shadow:0 0 0 7px #b3482855,0 0 0 12px #fff5}
@@ -326,7 +326,157 @@ dialog.compareDialog42{width:min(94vw,945px);max-width:96vw}
 #map.relief .north35{background:#fbf7ebeb;padding:4px 5px;top:calc(15% - 6px);transform:translateX(-5px)}
 #map.relief #pins button:hover:not(:focus-visible){outline:none;box-shadow:none}
 #map.relief #pins button:hover:not([aria-pressed=true]){background:#d4ad5624}
-</style><header><button class="seal openSeal" title="回到序幕" aria-label="回到序幕" onclick="seeCover()">京華<br>尋蹤</button><strong>京華尋蹤</strong><span>先農壇篇</span><nav><button onclick="home()" class="active">壇域地圖</button><button onclick="directory()">地點索引</button><button onclick="gallery()">實景相冊</button><button onclick="sources()">史料文獻</button></nav><button id="studyEntry" onclick="collate()">三推還是四推？</button><button class="search" onclick="searchBox()" aria-label="檢索史料"><i></i> <span>檢索史料</span></button></header>
+#journey43,#zoom43{--jade:#234d40;--ink:#2a2c24;padding:0;color:var(--ink);overscroll-behavior:contain;width:min(1210px,96vw);max-width:100vw;max-height:95vh;max-height:95dvh;border:0;background:var(--paper);overflow-y:auto;overflow-x:hidden}
+#journey43[open]{display:block;height:min(880px,94dvh)}
+#journey43 button:focus-visible,#zoom43 button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+#journey43 [hidden],#zoom43 [hidden]{display:none}
+#journey43 button:disabled{opacity:.35;cursor:default;color:inherit}
+#journey43::backdrop,#zoom43::backdrop{background:rgba(20,29,24,.67)}
+body:has(#journey43[open]){overflow:hidden}
+.bar43,#tabs43,#tools43,#dyn43,.move43,#strip43,#legend43,#links43,.cite43,#zoom43>div{display:flex;align-items:center}
+.bar43{padding:0 3.2%;border-bottom:1px solid var(--line);gap:5%;position:sticky;top:0;z-index:6;background:var(--paper)}
+.word43{color:var(--jade);font-weight:bold;letter-spacing:2px;font-size:16px}
+#tabs43{gap:clamp(14px,3vw,50px)}
+#tabs43 button{letter-spacing:2px;font-size:18px;padding:18px 0;border-bottom:3px solid transparent}
+#tabs43 button[aria-pressed=true]{color:var(--red);border-bottom-color:currentColor}
+#exit43{font:29px/1 Georgia,serif;margin-left:auto;width:42px;min-height:44px}
+.inner43{padding:15px 3.2% 22px}
+#tools43{justify-content:space-between;gap:10px}
+#dyn43{gap:18px}
+#dyn43 button,#other43{font-size:19px;letter-spacing:1px;color:#746549;padding:7px 0}
+#dyn43 button[aria-pressed=true],#other43{color:var(--jade);font-weight:700}
+#dyn43 button[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.move43{gap:4px;white-space:nowrap}
+#count43,#other43,.date43,.image43 small{font-variant-numeric:tabular-nums}
+#count43{font:16px Georgia,serif;letter-spacing:1px}
+.move43 button{min-height:40px;min-width:40px;font-size:21px}
+#play43{font-size:15px;padding:6px 16px;letter-spacing:2px;background:var(--jade);color:var(--paper);margin-left:8px}
+#strip43{width:100%;margin:14px 0 22px;position:relative;overflow:auto;scrollbar-width:thin;overscroll-behavior-inline:contain}
+#strip43 button{flex:1 0 min-content;min-width:68px;white-space:nowrap;padding:13px 6px 5px;border-top:1px solid #baaa8e;color:#726548;font-size:16px;letter-spacing:1px}
+#strip43 button[aria-pressed=true],#strip43 button:hover{padding-top:11px;border-top:3px solid var(--red);color:var(--red);font-weight:bold}
+#layout43{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(295px,1fr);gap:3.7%;align-items:start}
+#visual43{min-width:0}
+#canvas43{isolation:isolate;position:relative;background:#f2e8d0;overflow:hidden;border:1px solid var(--line)}
+#art43,#art43>svg,#marks43,.route43{position:absolute;width:100%;height:100%;inset:0}
+#art43{opacity:.86}
+.line43{animation:draw43 1.65s linear 2}
+@keyframes draw43{to{stroke-dashoffset:-55}}
+#marks43 .mark43{position:absolute;transform:translate(-50%,-50%);padding:0;width:44px;height:44px;font-size:14px;line-height:1.4;white-space:nowrap;color:white;--mark:#315649}
+.mark43:before,.mark43:after{content:'';border-radius:50%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--mark);width:10px;height:10px;border:2px solid #fff8e5}
+.mark43:after{display:none;background:none;width:30px;height:30px;border:2px solid var(--mark);outline:1px solid #fff8e5}
+#marks43 .on43,#marks43 .mark43:hover{--mark:var(--red);z-index:1}
+#marks43 .on43:after{display:block;animation:spot43 .55s ease-out}
+@keyframes spot43{from{width:51px;height:51px;opacity:.3}}
+.mark43 span{position:absolute;background:var(--mark);border:1px solid #fff6dc;letter-spacing:1px;padding:4px 8px}
+.above43 span,.under43 span{left:50%;transform:translateX(-50%);bottom:94%}
+.under43 span{top:94%;bottom:auto}
+.left43 span,.right43 span{top:50%;transform:translateY(-50%);right:93%}
+.right43 span{right:auto;left:93%}
+.uncertain43{position:absolute;bottom:0;left:0;padding:9px;color:var(--paper);font-size:14px;background:var(--jade)}
+#legend43{margin-top:9px;color:#6a5f49;font-size:14px;gap:15px;line-height:1.65;justify-content:space-between;flex-wrap:wrap}
+#legend43 span{color:var(--jade)}
+#story43 .date43{color:var(--red);font-size:15px;letter-spacing:1px}
+#story43 h2{font-size:clamp(25px,2.2vw,32px);letter-spacing:1px;line-height:1.42;margin:7px 0 12px;text-wrap:balance}
+.quote43{font-size:19px;color:var(--jade);line-height:1.65;margin-left:-.5em}
+#story43 p{font-size:17px;line-height:1.85;margin:10px 0}
+#story43 .limit43{font-size:15px;color:#62563f;border-top:1px solid var(--line);padding-top:10px}
+.cite43{gap:3px 16px;flex-wrap:wrap}
+.cite43 a,#links43 button,#eventText button{color:var(--jade);font-size:14px;text-underline-offset:4px;text-decoration:underline;text-decoration-color:#9eab9e;padding:6px 0;line-height:1.6}
+.cite43 a:hover,#links43 button:hover,#eventText button:hover{color:var(--red)}
+.image43{padding:0;text-align:left;width:100%;display:block}
+.image43 img{width:100%;display:block;object-fit:contain}
+#story43 .image43{margin-top:14px}
+#story43 .image43 img{height:clamp(130px,22dvh,240px);object-fit:cover;object-position:50% 52%}
+.image43 span,.image43 small{display:block;margin-top:6px;line-height:1.45}
+.image43 small{font-size:13px;margin-top:2px}
+#links43{border-top:1px solid var(--line);gap:4px 25px;flex-wrap:wrap;margin-top:22px;padding-top:10px}
+#links43 button{font-size:15px;min-height:40px}
+#plates43{display:none}
+#journey43[data-kind="2"] #layout43{grid-template-columns:minmax(0,2.25fr) minmax(275px,1fr);gap:16px 3%}
+#journey43[data-kind="2"] #plates43{display:flex;gap:2%;align-items:baseline;grid-column:1;grid-row:1}
+#plates43 button{width:49%}
+#plates43 img{aspect-ratio:4/3;object-fit:contain;object-position:left bottom}
+#journey43[data-kind="2"] #visual43{grid-column:2;grid-row:1/3}
+#journey43[data-kind="2"] #story43{grid-column:1;grid-row:2}
+#journey43[data-kind="2"] #legend43{gap:0 8px}
+#zoom43{background:#171e1b;color:#fffaef}
+#zoom43>div{padding:4px 2%;gap:12px}
+#zoom43 button{font-size:22px;width:44px;min-height:44px}
+#zoom43 img{display:block;width:100%;height:calc(92dvh - 74px);object-fit:contain}
+#cap43{flex:1;font-size:16px}
+#eventText button{padding:0 0 0 8px}
+@media (min-width:851px) and (max-width:1180px){header nav{gap:10px}header nav button{padding:0;font-size:15px;letter-spacing:0}header{gap:10px;padding-inline:2%}header .search span{display:none}}
+@media (min-width:851px) and (max-width:1000px){header>span{display:none}header strong{font-size:23px}header nav{gap:8px}header .search{padding:7px}}
+@media (max-width:850px){
+ header nav{gap:0;justify-content:space-between}header nav button{font-size:clamp(12px,3.7vw,15px);padding:0;letter-spacing:0}
+ #journey43[open],#zoom43[open]{width:100vw;max-height:100dvh;height:100dvh}
+ .bar43{padding:0 9px 0 16px;gap:3px;justify-content:space-between}
+ .word43{display:none}
+ #tabs43{gap:clamp(15px,5vw,30px)}
+ #tabs43 button{padding:14px 0 11px;letter-spacing:0;font-size:16px}
+ #exit43{width:37px}
+ .inner43{padding:9px 16px 20px;max-width:660px;margin:auto}
+ #strip43{margin:8px 0 13px}
+ #strip43 button{font-size:14px;letter-spacing:0;min-width:0;padding:10px 1px;min-height:40px}
+ #strip43 button[aria-pressed=true],#strip43 button:hover{padding-top:8px}
+ #journey43[data-kind="1"] #strip43{display:grid;grid-template-columns:repeat(6,1fr)}
+ #journey43[data-kind="1"] #strip43 button{padding:7px 0;font-size:15px;min-height:35px}
+ #tools43{gap:4px}
+ #dyn43{gap:12px}
+ #dyn43 button,#other43{font-size:14px;letter-spacing:0}
+ #dyn43 button{width:65px;line-height:1.45;padding:2px 0}
+ #dyn43 button[aria-pressed=true]{text-underline-offset:3px}
+ .move43{gap:0}
+ .move43 button{min-width:36px;padding:4px;font-size:17px}
+ #count43{font-size:14px;letter-spacing:0}
+ #play43{padding:5px 9px;margin-left:1px;font-size:14px;letter-spacing:0}
+ #layout43,#journey43[data-kind="2"] #layout43{display:flex;flex-direction:column;gap:13px;align-items:stretch}
+ #journey43[data-kind="2"] #visual43{order:3;max-width:460px;width:100%;align-self:center}
+ #plates43{order:-1}
+ #legend43{font-size:12px;gap:0 12px;margin-top:6px;line-height:1.55}
+ #marks43 .mark43{font-size:12px}
+ .mark43 span{letter-spacing:0;padding:3px 5px}
+ .mark43:after{width:24px;height:24px}
+ .left43 span{right:85%}.right43 span{left:85%}.above43 span{bottom:85%}
+ #story43 h2{font-size:23px;margin:4px 0 7px}
+ #story43 .date43{font-size:14px}
+ #story43 p{font-size:16px;line-height:1.75;margin:7px 0}
+ .quote43{font-size:17px}
+ #story43 .image43 img{height:auto;max-height:320px;object-fit:contain;object-position:left center}
+ .image43 span{font-size:14px}
+ .image43 small{font-size:12px}
+ #links43{gap:0 20px;margin-top:12px}
+ #zoom43>div{gap:3px}#cap43{font-size:14px}
+}
+@media (max-width:365px){
+ .inner43{padding-inline:10px}#tabs43 button{font-size:15px}#tabs43{gap:13px}#dyn43{gap:4px}#dyn43 button{width:60px}#other43{font-size:13px;max-width:118px}#play43{padding:5px 7px}
+ #marks43 .mark43{font-size:12px}.mark43 span{padding:3px}
+ .bar43{padding-inline:10px}
+}
+@media (prefers-reduced-motion:reduce){.line43,#marks43 .on43:after{animation:none}}
+#other43 span{margin-left:1em}
+#strip43 button:hover:not([aria-pressed=true]){color:var(--jade);border-top-color:var(--jade)}
+.mark43 span em{font-size:12px;font-style:normal;letter-spacing:0;display:block;line-height:1.5}
+.image43 span b{font-weight:normal;white-space:nowrap}
+#plates43 .image43 small{font-family:Georgia,serif;white-space:nowrap}
+@media(max-width:520px){
+ #other43 span{display:block;margin-left:0;font-size:13px}
+ #other43{padding:0;line-height:1.4}
+ #dyn43 button{width:61px}
+ #plates43 .image43 span{font-size:13px}
+ #plates43 .image43 small{font-size:12px}
+}
+@media(max-width:350px){
+ #dyn43{gap:0}#dyn43 button{width:56px;font-size:13px}
+ #tools43{gap:1px}#count43{font-size:13px}
+}
+#legend43 button,#story43 .cite43 button{padding:0;color:var(--jade);font-size:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#9eab9e}
+#story43 .cite43 button{font-size:14px;padding:6px 0;line-height:1.6}
+#legend43 button:hover,#story43 .cite43 button:hover{color:var(--red)}
+.match43{margin-top:20px;border-top:1px solid var(--line);padding:16px 0;text-align:left;width:100%;line-height:1.7}
+.match43 small{display:block;margin-bottom:6px}
+
+</style><header><button class="seal openSeal" title="回到序幕" aria-label="回到序幕" onclick="seeCover()">京華<br>尋蹤</button><strong>京華尋蹤</strong><span>先農壇篇</span><nav><button onclick="home()" class="active">壇域地圖</button><button onclick="open43()">時空導讀</button><button onclick="directory()">地點索引</button><button onclick="gallery()">實景相冊</button><button onclick="sources()">史料文獻</button></nav><button id="studyEntry" onclick="collate()">三推還是四推？</button><button class="search" onclick="searchBox()" aria-label="檢索史料"><i></i> <span>檢索史料</span></button></header>
 <main><section id="map" aria-label="先農壇互動示意圖"><div id="world"><div id="stage"><div id="art35"></div><div id="pins"></div></div><div id="labels"></div></div>
 <div id="layers" role="group" aria-label="地圖圖層"><button aria-pressed="true" onclick="layer(false)"><span>壇域</span>繪圖</button><button aria-pressed="false" onclick="layer(true)"><span>導覽</span>平面</button><button aria-pressed="false" onclick="layer(2)">立體<span>鳥瞰</span></button></div><button id="turn42" aria-label="切換鳥瞰方向" onclick="switch42()">換向</button>
 <select id="zone" aria-label="放大院落"><option value="-1">全壇總覽</option><option value="0">太歲殿院落</option><option value="1">神廚院落</option><option value="2">神倉院落</option><option value="3">慶成宮</option><option value="4">祭壇與親耕</option><option value="5">壇門與通道</option></select>
@@ -335,7 +485,34 @@ dialog.compareDialog42{width:min(94vw,945px);max-width:96vw}
 <div id="controls"><button aria-label="放大" onclick="zoom(1.25)">＋</button><button aria-label="縮小" onclick="zoom(.8)">−</button><button aria-label="還原視圖" onclick="resetMap();render()">◎</button></div>
 <button hidden id="continue" onclick="tour()">返回導讀</button><button id="note" onclick="mapInfo()">今址示意圖<span> · 非等比例</span></button></section>
 <aside id="detail" aria-live="polite"></aside></main>
-<footer><div><h2>歷史沿革</h2><small id="eventTitle"></small><button id="edition" onclick="editions()">V4.2 · 版本紀錄</button></div><div id="line"></div><div id="eventText"></div></footer>
+<footer><div><h2>歷史沿革</h2><small id="eventTitle"></small><button id="edition" onclick="editions()">V4.3 · 版本紀錄</button></div><div id="line"></div><div id="eventText"></div></footer>
+<dialog id="journey43" aria-label="先農壇時空導讀">
+<div class="bar43">
+ <div class="word43">京華尋蹤　／　先農壇</div>
+ <div id="tabs43"><button onclick="open43(0)">親耕禮序</button><button onclick="open43(1)">壇域變遷</button><button onclick="open43(2)">育才舊址</button></div>
+ <button id="exit43" aria-label="關閉時空導讀" onclick="end43()">×</button>
+</div>
+<div class="inner43">
+ <div id="tools43">
+  <div id="dyn43"><button onclick="open43(0,0,0)">明 · 弘治 1488</button><button onclick="open43(0,0,1)">清 · 順治 1654</button></div>
+  <div id="other43"></div>
+  <div class="move43"><button id="back43" aria-label="上一步" onclick="advance43(-1)">←</button><span id="count43"></span><button id="forward43" aria-label="下一步" onclick="advance43(1)">→</button><button id="play43" onclick="play43()">播放</button></div>
+ </div>
+ <div id="strip43" aria-label="選擇章節"></div>
+ <div id="layout43">
+  <div id="visual43">
+   <div id="canvas43"><div id="art43"></div><div id="marks43"></div></div>
+   <div id="legend43"></div>
+  </div>
+  <div id="story43" aria-live="polite" aria-atomic="true"></div>
+  <div id="plates43"></div>
+ </div>
+ <div id="links43"></div>
+</div>
+</dialog>
+<dialog id="zoom43" aria-label="查看實拍照片">
+<div><button onclick="zoomBy43(-1)" aria-label="上一張">←</button><span id="cap43"></span><button onclick="zoomBy43(1)" aria-label="下一張">→</button><button onclick="$('zoom43').close()" aria-label="關閉實拍照片">×</button></div><img alt="">
+</dialog>
 <dialog id="modal"><button class="close" onclick="modal.close()" aria-label="關閉">×</button><article></article></dialog>
 <dialog id="placard" aria-labelledby="placardName"></dialog>
 <script>
@@ -397,7 +574,7 @@ const eras=[
 ['1458','明 · 天順','增建齋宮','皇帝行禮前齋戒的院落，後來如何變成禮成後的慶賀場所？',5],
 ['嘉靖','明 · 1522–1566','搭台觀耕','臨時搭建的木台，讓皇帝可以觀看群臣完成耕作。',4],
 ['1755','清 · 乾隆','壇域改建','乾隆十八至二十年，神倉、觀耕台與慶成宮先後發生變化。',0],
-['2024','當代','神倉開放','4 月 18 日，修繕後的神倉院落首次向公眾開放。',1]]
+['當代','2024 至今','神倉開放','2024 年 4 月 18 日，修繕後的神倉院落首次向公眾開放。',1]]
 const sites=[
 ['太歲殿','祭祀','明永樂十八年（1420）','太歲殿面闊七間，覆單檐歇山頂，是先農壇內最大的單體建築。穿過前方的拜殿，便能看到這座正殿。','太歲殿院落',[0],0,['院落始建於永樂十八年。明代的山川壇正殿，就是今天所稱的太歲殿。','','','官員代祭太歲神時，在前方的拜殿行禮。東西配殿則供奉十二月將神。','辨認這組建築，可以從殿前的拜殿和兩側配殿入手，分清行禮與供奉的空間。']],
 ['神倉','倉儲','明嘉靖年間有記載','耤田收穫的穀物先在收穀亭晾曬，待碾時存入倉房。碾磨後的穀物另貯於圓廩，供皇家祭祀使用。','神倉',[0,2],2,['','','《北京日報》記始建於嘉靖十年。張敏另從院址說起，記述明代旗纛廟於乾隆十八年改作神倉。兩者所指未必相同。','乾隆十八年（1753），《北京日報》記為位置微調，張敏記為旗纛廟改作神倉。此處保留兩種表述。','2024 年 4 月 18 日，神倉院落首次對公眾開放。修繕時發現的穀粒，也成為展品。']],
@@ -423,7 +600,7 @@ refs.push(
 sites[5][5].push(7)
 sites[5][7][4]='2024 年 12 月，慶成宮向公眾開放。自南向北，沿院落中軸可依次辨認外宮門、內宮門、正殿和後殿。'
 eras[4][2]='院落開放'
-eras[4][3]='4 月神倉院落開放，12 月慶成宮開放。兩組院落都在太歲殿以東。'
+eras[4][3]='2024 年 4 月神倉院落開放，12 月慶成宮開放。翌年內壇東門開通。'
 const photos=[
  ['hall','太歲殿','從庭院望向正殿，左右配殿的屋簷也進入了畫面。沿中軸看，正殿與南面的拜殿相對。',0,0],
  ['worship','雪後的拜殿','門上懸有「拜殿」匾額。穿過這座殿宇，才進入太歲殿前的庭院。',0,0],
@@ -904,7 +1081,7 @@ function viewStop(i){
  locate(i)
 }
 function editions(){
- show(`<h2>版本紀錄</h2><small>V4.2　／　立體鳥瞰</small><p>三種視圖共用同一組今址坐標。鳥瞰可切換兩個方向，點選建築可放大院落。另選七處建築，從實拍對照形制。</p><button class="cite" onclick="study42(0)">形制對讀　↗</button><hr><small>V4.1　／　實景序幕</small><p>新增三幅開場實景與專題入口。點選頁首印記回到序幕。</p><button class="cite" onclick="modal.close();seeCover()">回到序幕</button><hr><small>2026 年 12 月 28 日　／　V4.0</small>
+ show(`<h2>版本紀錄</h2><small>V4.3　／　時空導讀</small><p>對讀弘治與順治兩套親耕定儀，沿十一個年份查閱壇域變化，從四組實拍回看育才學校舊址。地圖依今日館圖示意，虛線只表達禮序。另修正慶成宮正殿的鳥瞰屋頂。</p><button class="cite" onclick="open43(0)">親耕禮序 ↗</button>　<button class="cite" onclick="open43(1)">壇域變遷 ↗</button>　<button class="cite" onclick="open43(2)">育才舊址 ↗</button><hr><small>V4.2　／　立體鳥瞰</small><p>三種視圖共用同一組今址坐標。鳥瞰可切換兩個方向，點選建築可放大院落。另選七處建築，從實拍對照形制。</p><button class="cite" onclick="study42(0)">形制對讀　↗</button><hr><small>V4.1　／　實景序幕</small><p>新增三幅開場實景與專題入口。點選頁首印記回到序幕。</p><button class="cite" onclick="modal.close();seeCover()">回到序幕</button><hr><small>2026 年 12 月 28 日　／　V4.0</small>
  <p>本頁保留初賽提交時的網頁版本。簡報中的截圖和操作步驟以 V3.5 為準。</p>
  <a href="submission.html" target="_blank" rel="noopener">另開初賽提交版 V3.5</a>
  <h3>本版更新</h3>
@@ -1008,7 +1185,7 @@ function campus(){
  group=['IMG_8077','IMG_8517'].map(photoIndex)
  const [a,b]=group
  const buttons=group.map((i,j)=>`<button class="cite" onclick="openPhoto(${i})">${labelDate(i)} · ${j?'覆網':'積雪'}原照</button>`).join('')
- show(`<div class="photoTop"><button onclick="gallery(true)">返回相冊</button><button onclick="memoryPage(2)">育才學校沿革</button></div><h2>校舍舊址的十九天</h2>
+ show(`<div class="photoTop"><button onclick="gallery(true)">返回相冊</button><button onclick="open43(2,3)">返回育才舊址</button><button onclick="memoryPage(2)">育才學校沿革</button></div><h2>校舍舊址的十九天</h2>
  <p>從內壇通往慶成宮的路上，兩次朝同一方向望去。拖動分界線，比較挖掘機、碎磚和覆網。</p>
  <div id="twoDays"><img alt="${photos[b][1]}" src="${photoURL(b)}"><img alt="${photos[a][1]}" src="${photoURL(a)}"><div></div><input id="splitControl" aria-label="兩次拍攝的分界線" type="range" min="0" max="100" oninput="slidePhoto(this.value)"></div>
  <div class="spread dates"><button onclick="slidePhoto(100)">${labelDate(a)} · 看左圖</button><button onclick="slidePhoto(50)">並看</button><button onclick="slidePhoto(0)">看右圖 · ${labelDate(b)}</button></div>
@@ -1038,7 +1215,7 @@ function choose(i,move=false){
  render()
 }
 function step(n){let list=visible();const i=list[(list.indexOf(selected)+n+list.length)%list.length];if(relief&&zone===5&&i!=null)focusPlace(i);else choose(i,true)}
-function changeEra(i){stopContext=null;$('continue').hidden=true;era=i;filter.value='';resetMap();choose(sites[selected]?.[6]<=i?selected:eras[i][4])}
+function changeEra(i){stopContext=null;$('continue').hidden=true;era=i;filter.value='';resetMap();choose([2,5,4,5,1][i])}
 function render(){
  const list=visible()
  if(!list.includes(selected))selected=list[0]
@@ -1058,6 +1235,7 @@ function render(){
  $('line').innerHTML=eras.map(([year,period],i)=>'<button aria-pressed="'+(!context&&i===era)+'" onclick="changeEra('+i+')" class="'+(!context&&i===era?'active':'')+'">'+year+'<em></em><small>'+(i===2?'1522–1566':period)+'</small></button>').join('')
  $('eventTitle').textContent=eras[era][2]
  $('eventText').textContent=eras[era][3]
+ $('eventText').insertAdjacentHTML('beforeend','<button onclick="open43(1,'+[0,1,2,5,8][era]+')">變遷詳圖 ↗</button>')
  if(context){
    $('eventTitle').textContent='導讀 · '+stopDate[stopContext]
    $('eventText').textContent='「'+walk[stopContext][5]+'」　地圖按今日位置標示。選取時間軸可另讀建築沿革。'
@@ -1070,7 +1248,7 @@ function render(){
  let others=yardItems(z)
  let nav='<div class="buildingNav">'+others.map(i=>'<button aria-pressed="'+(i===selected)+'" onclick="focusPlace('+i+')">'+nodes[i].name.replace(/^(太歲殿|慶成宮)(?=.+)/,'')+'</button>').join('')+'</div>'
  let feature=[0,bai,3].includes(selected)?'<button class="pastLink" onclick="memoryPage('+(selected===3?2:selected===bai?0:1)+')">壇廟以後　·　'+(selected===3?'育才學校的圖書館':selected===bai?'隆福寺蟠龍藻井':'隆福寺天宮藻井')+'　↗</button>':''
- if([0,bai,3].includes(selected))feature+='<button class="pastLink" onclick="campus()">城市記憶　·　校舍舊址的十九天</button>'
+ if([0,bai,3,33,34,6].includes(selected))feature+='<button class="pastLink" onclick="open43(2,'+({3:1,6:2,34:3}[selected]||0)+')">育才舊址　·　四組實地對照</button>' 
  let galleryLink=(!spotList(selected).length?'':miniRow(selected))
  let plates=[...new Set([node.plate,...(selected===0?['8509']:selected===bai?['8510']:z===2?['8475']:z===3?['8516']:[])])]
  let timeline=!context&&note?'<h3>'+(era===2?'明 · 嘉靖（1522–1566）':eras[era][1]+' · '+eras[era][0])+'</h3><p>'+note+'</p>':''
@@ -1098,6 +1276,7 @@ function fit(z){
  transform()
 }
 function focusPlace(i){
+ if($('journey43').open)end43()
  if(modal.open)modal.close()
  filter.value='';era=Math.max(era,sites[i][6]);selected=i;zone=nodes[i].z;zoneMenu.value=zone
  const before=stage.style.transform;fit(zone);render();motion42(before);window.scrollTo(0,0)
@@ -1191,7 +1370,7 @@ function show(html){modal.className="";article.innerHTML=html;if(!modal.open)mod
 function sources(local=false){
  const s=sites[selected]
  show(local?'<h2>'+s[0]+' · 出處</h2><p>對照資料時，可查閱與「'+s[4]+'」相關的段落。建築位置另見館圖辨位。</p>'+s[5].map(link).join('')+(selected===1?'<p>資料對始建和院址的記述各有側重。史書中的神倉與乾隆年間改動的院址，不能直接當作同一次營建。</p>':'')+'<button class="cite read" onclick="sources()">全部文獻與圖版</button>':
- '<h2>史料文獻</h2><h3>歷史地圖</h3><p>下列連結分別通往清代地圖的研究拼圖和民國地圖掃描件。可在北京外城南部尋找天壇，再向西對照先農壇。</p>'+link(3)+'<p class="hint">如連結失效，可依 ISBN 978-7-5402-6758-2 查找《北京文博文叢》該輯，以「先农坛与天坛对比图」定位。下列民國地圖另屬不同年代。</p>'+link(5)+'<h3>古籍與研究資料</h3>'+[8,9,10,4,11,0,1,2,6,7].map(link).join('')+'<h3>壇廟以後</h3>'+[12,13,14,15].map(link).join('')+'<h3>門名、井亭與祭器庫</h3>'+[16,17,18].map(link).join('')+link(19)+mapCopy()+'<button class="cite" onclick="method()">研究方法與 AI 使用</button><p></p><small>京華尋蹤 · 先農壇篇　V4.2</small><div class="loc"><button class="cite" onclick="printView(0)">古籍書影與出處</button><button class="cite" onclick="editions()">版本紀錄與初賽原版</button></div>')
+ '<h2>史料文獻</h2><h3>歷史地圖</h3><p>下列連結分別通往清代地圖的研究拼圖和民國地圖掃描件。可在北京外城南部尋找天壇，再向西對照先農壇。</p>'+link(3)+'<p class="hint">如連結失效，可依 ISBN 978-7-5402-6758-2 查找《北京文博文叢》該輯，以「先农坛与天坛对比图」定位。下列民國地圖另屬不同年代。</p>'+link(5)+'<h3>古籍與研究資料</h3>'+[8,9,10,4,11,0,1,2,6,7].map(link).join('')+'<h3>壇廟以後</h3>'+[12,13,14,15].map(link).join('')+'<h3>門名、井亭與祭器庫</h3>'+[16,17,18].map(link).join('')+link(19)+mapCopy()+'<button class="cite" onclick="method()">研究方法與 AI 使用</button><p></p><small>京華尋蹤 · 先農壇篇　V4.3</small><div class="loc"><button class="cite" onclick="printView(0)">古籍書影與出處</button><button class="cite" onclick="editions()">版本紀錄與初賽原版</button></div>')
 }
 function reading(){let [quote,note]=classics[selected];show('<h2>'+sites[selected][0]+' · 典籍對讀</h2><blockquote>「'+quote+'」</blockquote><small>《禮記·月令》，據《古今圖書集成》引文</small><p>'+note+'</p>'+link(4)+link(0)+'<h3>延伸閱讀</h3>'+primary('比較三推與四推','collate()')+[6,4,1].filter(i=>i!==selected).map(i=>'<button class="cite read" onclick="jump('+i+');reading()">'+sites[i][0]+'</button>').join(''))}
 function jump(i,t=era){era=Math.max(t,sites[i][6]);focusPlace(i)}
@@ -1359,7 +1538,7 @@ modal.addEventListener('keydown',e=>{
  }
 })
 function mapCopy(){return '<h3>導覽圖與實景</h3><p>三種視圖皆據 2026 年 12 月 27 日拍攝的館方當代導覽圖重繪。兩幅平面圖上北下南，立體圖請看指北針。依 8473 辨認院內建築，依 8519 銜接院牆與通道。院落分圖另參考 8475、8516。8473 將慶成宮單列，8519 畫出了聯通內壇的參觀通道。兩張總圖比例不同，線條與屋頂經簡化，不作測繪、導航或歷代復原之用。</p>'+['8473','8519','8475','8516'].map(id=>'<button class="panelLink" onclick="readPanel('+id+',true)"><span>'+id+'　'+panels[id][1]+'</span>↗</button>').join('')+'<p>地圖以今址作索引。時間軸改變文字與歷史名稱，不代表每座建築在所選年份都已存在。選取資料較晚的建築會切換到相應時期。樹木與色彩為裝飾。</p><p>五次探訪共 107 張照片。每張只計一次主題歸屬，另標同框建築。只有院落線索的照片保留在全院相冊。圖牌節述、作者辨認和文獻分列。檢索採用本機關鍵詞比對。</p>'}
-function mapInfo(){show('<h2>讀圖說明</h2><button class="cite" onclick="editions()">V4.2 · 版本紀錄與初賽原版</button><p>立體鳥瞰依現場照片與館牌繪製，台基高度、屋坡、柱距、配殿開間與樹木經簡化，不能作為歷史復原或尺寸依據。點「換向」可在西南、東南兩個視角之間切換。點屋頂或名稱放大院落並查閱實拍。點「館圖辨位」可查看這座建築在原圖上的位置。選擇左上角的院落可放大，點右下角的 ◎ 回到全圖。</p>'+mapCopy()+'<button class="cite" onclick="sources()">史料與歷史地圖</button>')}
+function mapInfo(){show('<h2>讀圖說明</h2><button class="cite" onclick="editions()">V4.3 · 版本紀錄與初賽原版</button><p>立體鳥瞰依現場照片與館牌繪製，台基高度、屋坡、柱距、配殿開間與樹木經簡化，不能作為歷史復原或尺寸依據。點「換向」可在西南、東南兩個視角之間切換。點屋頂或名稱放大院落並查閱實拍。點「館圖辨位」可查看這座建築在原圖上的位置。選擇左上角的院落可放大，點右下角的 ◎ 回到全圖。</p>'+mapCopy()+'<button class="cite" onclick="sources()">史料與歷史地圖</button>')}
 // Oblique drawing. Plan coordinates are shared with both flat maps.
 // Z values are graphic offsets, not estimated historical dimensions.
 function proj42(X,Y,Z=0,d=dir42){
@@ -1532,7 +1711,7 @@ function model42(i,d=dir42,solo=false){
  }
  if(i===14){
    roof(a,b,eave,21,0);box(a*.74,b*.49,17,22,'#9e3c29','#762c20','#a47c48');roof(a*.86,b*.69,22,H,2)
- }else roof(a,b,eave,H,[0,3,5,7].includes(i)?1:0)
+ }else roof(a,b,eave,H,[0,3,7].includes(i)?1:0)
  return s
 }
 function oblique42(){
@@ -1549,7 +1728,7 @@ const cases42=[
  [0,'3737','七間與單檐歇山頂','先沿正面柱列數開間。兩根相鄰的柱子之間算一間，太歲殿面闊七間。再看示意圖的側面，正脊兩端下方有三角形的山花。','8510'],
  [7,'8063','穿過拜殿看正殿','在院落南端找出拜殿的中央門洞。由此向北穿過庭院，才到太歲殿。兩座殿都在同一條軸線上。','8507'],
  [3,'8483','高台與五開間','沿石階看向中門，門前的平台抬高了整座殿身。再數正面柱間的空間，比太歲殿少兩間。','8518'],
- [5,'0646','兩重宮門之後','畫面中正殿坐落在石台上。回到鳥瞰圖，從正殿向南依次找到內宮門和外宮門，再往北看後殿的位置。','8516'],
+ [5,'0646','兩重宮門之後','正殿坐落在石台上，屋頂為廡殿頂。回到鳥瞰圖，從正殿向南依次找到內宮門和外宮門，再往北看後殿的位置。','8516'],
  [14,'0640','兩道簷口','沿山牆一側往上看。下層簷口繞過轉角，上層屋頂則向外挑出山牆。再和太歲殿的單檐對照。','8496'],
  [15,'8505','六角井亭的盝頂','從簷角沿斜脊向上，屋頂在頂端圍出一圈平脊。這張照片拍於靠神庫的東井亭。下一例可對照圓廩如何收頂。','8473'],
  [1,'0645','圓廩的攢尖頂','從綠色簷口向上追看瓦壟，它們在寶頂下方逐漸匯聚。回看東井亭，兩座建築收頂的方式有何不同？','8475']
@@ -1685,7 +1864,187 @@ function compareMap(i,id=charts35[8473][i]?8473:8519){
  placard.querySelector('.panelBar button').focus({preventScroll:true})
 }
 
+// 禮書所記的次序與今址的對照。空陣列表示位置未定，from 只連同一主體的相鄰環節。
+const rites43=[
+ [
+  {t:'換上袞冕',n:[3],img:'8483',q:'詣壇所具服殿，服袞冕',body:'皇帝穿黃袍來到壇所，先入具服殿，換上祭祀用的袞冕。從這座殿出發，往西便是先農神壇。'},
+  {t:'到方壇祭先農',n:[2],from:3,img:'8493',q:'祭先農',body:'換好祭服，皇帝到壇上祭先農。這張照片繞到壇後拍攝，前景是圍網。祭祀在壇上舉行，扶犁則要到田裏。'},
+  {t:'祭畢，再換黃袍',n:[3],from:2,img:'1178',q:'畢，還，更翼善冠黃袍',body:'祭畢，皇帝換回翼善冠與黃袍。這句只寫「還」，沒有重述殿名。圖中依前文標在具服殿，這一步的位置是推讀。',note:'據上下文推定'},
+  {t:'皇帝扶犁，府尹播種',n:[6],from:3,img:'8490',q:'帝秉耒，三推三反訖',body:'太常卿引皇帝到耕耤的位置。皇帝面南扶犁，三推三返，隨後由府尹取種播下、覆土。圖以今天的耤田指示耕作區。'},
+  {t:'在外門看群臣耕作',n:[],q:'帝御外門，南向坐',body:'皇帝面南而坐，看三公五推、尚書九卿九推。這段定儀只稱「外門」，未能和今天某座門一一對應。嘉靖十年才有議建觀耕台的記載。',note:'外門位置未定',jump:2},
+  {t:'回殿接見農夫',n:[3],img:'8483',q:'帝還具服殿，升座',body:'皇帝回到具服殿。府尹等人行禮後，三十名農夫手持農具朝見，受命完成田裏餘下的耕作。這就叫「終畝」。'}
+ ],
+ [
+  {t:'先祭，後耕',n:[2],img:'8493',q:'帝親饗祭獻如朝日儀',body:'順治十一年定儀先記皇帝親祭，隨即轉到耕耤所。這一段沒有明寫更衣的地點，演示從祭先農開始。'},
+  {t:'皇帝三推，耆老覆土',n:[6],from:2,img:'8490',q:'帝秉耒三推',body:'皇帝扶犁三推，府丞捧青箱，戶部侍郎播種，耆老跟在後面覆土。和弘治定儀相比，播種者已換了人。'},
+  {t:'登台看王公耕作',n:[4],from:6,img:'8484',q:'帝御觀耕台，南鄉坐',body:'皇帝轉到台上面南而坐，觀看三王五推、九卿九推。照片裏的白石欄是後來的形制，不能據此還原順治年間的台面。',jump:4},
+  {t:'皇帝到齋宮',n:[5],from:4,img:'0646',q:'畢，帝如齋宮',body:'「如」在這裏是前往的意思。皇帝到齋宮，農夫執農具隨行。今天的慶成宮當時還叫齋宮，乾隆二十年才改名。',jump:5},
+  {t:'農夫下田終畝',n:[6],img:'8491',q:'俟農夫終畝',body:'農夫隨府、縣官出到耕耤所，完成田裏的餘事。皇帝賜王公坐，等候禮成。這一步回到田間的是農夫。',note:'轉看農夫'},
+  {t:'入秋，穀物歸倉',n:[1],img:'0645',q:'擇日貯神倉，備供粢盛',body:'記述轉到秋收。穀物入神倉，預備作祭祀用的穀物，稱為「粢盛」。圖中用今天的圓廩指示神倉院落，不能據此確定順治年間的倉址。',note:'轉至秋收',jump:3}
+ ]
+]
+const years43=[
+ {y:1420,period:'明 · 永樂十八年',t:'方壇與更衣的殿宇',n:[2,3],img:'8493',refs:[0],body:'北京山川壇初建。祭先農有方壇，更換祭服有具服殿。把兩處同時標出，便能看見祭祀與更衣各有場所。'},
+ {y:1458,period:'明 · 天順二年',t:'壇東的齋宮',n:[5],name:'齋宮',img:'0646',refs:[0,9],body:'張敏將東側齋宮的興建時間定在天順二年。《明史》在永樂年間的記述中已提到齋宮，這個年份只採用建築沿革的說法。'},
+ {y:1531,period:'明 · 嘉靖十年',t:'從門前到台上',n:[4,6],img:'8484',refs:[9,0],q:'其御門觀耕，地位卑下',body:'門前位置太低，朝廷批准建觀耕台的提議。早期禮前臨時搭木台。圖上標出台與田的相對位置，弘治年間的外門位置仍待考。'},
+ {y:1753,period:'清 · 乾隆十八年',t:'神倉院落改建',n:[1],img:'8476',refs:[0,2,10],body:'張敏記載，旗纛廟改建為神倉。《清史稿》早在順治年間已記秋穀入倉。因此 1753 年指院落改建，不能用來推斷最早的建倉年代。'},
+ {y:1754,period:'清 · 乾隆十九年',t:'觀耕台有了白石欄',n:[4,6],img:'8484',refs:[0],body:'觀耕台改用琉璃台座，四周圍白石欄。與嘉靖時臨時搭起的木台相比，觀看耕作有了固定的台座。'},
+ {y:1755,period:'清 · 乾隆二十年',t:'齋宮改稱慶成宮',n:[5],name:'慶成宮',img:'0646',refs:[0],body:'齋宮改名慶成宮。皇帝結束親耕後，到這裏歇息，賜茶慶賀。對照天順一頁，同一處院落的名稱和用途都有變化。'},
+ {y:1949,period:'近現代 · 七月',t:'學校遷入壇內',n:[0],img:'3737',refs:[14],body:'華北育才小學遷入先農壇。西城區政府的資料記有學校使用太歲殿的經歷。圖中只標出這座有記載的殿宇，沒有推畫當年的校界。',school:0},
+ {y:1997,period:'近現代 · 用途變化',t:'圖書館遷出具服殿',n:[3],img:'8483',refs:[14],body:'具服殿曾由中國醫學科學院藥物研究所使用，後來用作育才學校圖書館，至這一年遷出。今天仍可看見殿身和台階。',school:1},
+ {y:2024,period:'當代 · 四月與十二月',t:'兩座院落先後開放',n:[1,5],img:'0645',refs:[2,7],body:'四月十八日，修繕後的神倉院落首次向公眾開放。十二月，慶成宮也開放了。從太歲殿向東看，先是神倉，再往東便是慶成宮。'},
+ {y:2025,period:'當代 · 十二月二十九日',t:'舊校址移交，東門開通',n:[34,5],img:'8517',refs:[15],body:'育才學校新校址在九月啟用。十二月二十九日，舊校址移交，先農壇內壇東門開通。今天可從內壇沿通道前往慶成宮。下圖攝於移交後近一年。',school:3},
+ {y:2026,period:'實地回訪 · 十二月',t:'同一方向，相隔十九天',n:[34],img:'8077',refs:[],body:'十二月八日與二十七日，作者從內壇通往慶成宮的路上望向舊校址。碎磚、積雪和覆網記錄了兩次到訪時的現場。圖標只表示通道方位。',school:3}
+]
+const essays43=[
+ {t:'一道門，兩塊牌子',period:'北壇門',n:[33],pic:['3722','8472'],capt:['兩塊門牌並列','只見博物館牌'],refs:[14,15],body:'1949 年 7 月，華北育才小學遷入先農壇。到 2024 年，內壇北壇門前還能同時讀到學校與博物館的名字。2025 年底舊校址移交，次年再訪，校牌已不在原處。',limit:'兩次拍攝之間，門牌有了變化。具體摘牌日期還需別的記錄。'},
+ {t:'曾經的圖書館，今天的具服殿',period:'具服殿',n:[3],pic:['1178','8483'],capt:['山花與簷角','正面與台階'],refs:[14],body:'具服殿曾供皇帝更衣。近代先由中國醫學科學院藥物研究所使用，後來成為育才學校圖書館。1997 年圖書館遷出，殿宇留了下來。',limit:'這兩張照片都攝於遷出之後。曾作圖書館的記載來自西城區政府的資料。'},
+ {t:'從耤田邊看校舍',period:'耤田周邊',n:[6],pic:['3724','8072'],capt:['耤田南側','耤田東南側'],refs:[],body:'站在耤田邊，農田和校園曾經靠得很近。一張照片裏，樹籬後的樓房有一排外廊。另一張拍到田地東南側的校舍。',limit:'兩張照片指向不同方位。樓名尚未核實，圖中只標耤田作參照，不能用來判斷哪座樓已拆除。'},
+ {t:'校舍舊址的十九天',period:'東門通道',n:[34],pic:['8077','8517'],capt:['挖掘機與碎磚','地面覆上綠網'],refs:[15],body:'從內壇走向慶成宮，沿途可以望見育才學校舊址。先找遠處的樓群，再看前景。十二月八日看得見積雪和碎磚，二十七日部分地面已覆上綠網。',limit:'清拆涉及後建校舍。兩次拍攝方向相同，取景略有差異，不能從照片確定拆除了哪幢樓或施工日期。'}
+]
+const page43=$('journey43'), full43=$('zoom43')
+const cite43=['張敏 · 祭農文化','','北京日報 · 神倉開放']
+Object.assign(cite43,{7:'文化和旅遊部 · 慶成宮開放',9:'《明史》卷四十九',10:'《清史稿》卷八十三',14:'西城區政府 · 先農壇',15:'新京報 · 舊址移交'})
+const row43=['換袞冕','祭先農','換黃袍','親耕','觀耕','回殿'],qing43=['祭先農','親耕','觀耕','齋宮','終畝','秋藏']
+let type43=0,step43=0,ver43=0,timer43=0,base43='',frame43='',img43=0
+const records43=()=>[rites43[ver43],years43,essays43][type43]
+const current43=()=>records43()[step43]
+const ids43=()=>current43().pic||(current43().img?[current43().img]:[])
+const index43=id=>photos.findIndex(p=>photoNo(p)===id)
+const count43=i=>String(i).padStart(2,'0')
+const short43=i=>({0:'太歲殿',1:'神倉',2:'先農神壇',3:'具服殿',4:'觀耕台',5:current43().name||(type43===0?'齋宮':'慶成宮'),6:'耤田',33:'北壇門',34:'東門通道'})[i]
+function press43(id,k){Array.from($(id).querySelectorAll('button')).forEach((b,i)=>b.setAttribute('aria-pressed',i===k))}
+function open43(kind=0,k=0,v=ver43){
+ if(modal.open)modal.close()
+ pause43()
+ type43=kind;step43=k;ver43=v
+ page43.dataset.kind=kind
+ $('dyn43').hidden=!!kind
+ $('other43').hidden=!kind
+ $('other43').innerHTML=kind===1?'1420 — 2026<span>壇域紀年</span>':'2024 — 2026<span>作者實拍</span>'
+ press43('tabs43',kind);press43('dyn43',v)
+ $('strip43').innerHTML=records43().map((r,i)=>'<button onclick="seek43('+i+')" title="'+r.t+'">'+(kind===1?r.y:kind===2?r.period:(v?qing43:row43)[i])+'</button>').join('')
+ if(!page43.open)page43.showModal()
+ paint43()
+}
+function pause43(){
+ clearInterval(timer43);timer43=0
+ $('play43').textContent='播放'
+ $('play43').title='每九秒前進一步'
+}
+function play43(){
+ if(timer43)return pause43()
+ if(step43===records43().length-1){step43=0;paint43()}
+ $('play43').textContent='暫停'
+ $('play43').title='暫停播放'
+ timer43=setInterval(()=>{
+   if(document.hidden||!page43.open||full43.open)return pause43()
+   step43++
+   if(step43>=records43().length-1)pause43()
+   paint43()
+ },9000)
+}
+function seek43(k){
+ pause43();step43=Math.max(0,Math.min(k,records43().length-1));paint43()
+}
+function advance43(d){seek43(step43+d)}
+function end43(){pause43();if(full43.open)full43.close();if(page43.open)page43.close()}
+function mapGo43(i){
+ end43();stopContext=null;$('continue').hidden=true
+ era=4;focusPlace(i)
+}
+function photo43(id,n=0){
+ const i=index43(id),p=photos[i]
+ return '<button class="image43" onclick="zoom43at('+n+')" aria-label="放大實拍 · '+p[1]+'"><img src="'+photoURL(i)+'" alt="'+p[1]+'"><span>'+(type43===2?current43().capt[n]:p[1])+'<b> ↗</b></span><small>'+(type43===2?'':'作者攝　')+labelDate(i)+' ／ '+id+'</small></button>'
+}
+function zoom43at(n){
+ pause43()
+ img43=n
+ const id=ids43()[n],i=index43(id),image=full43.querySelector('img')
+ image.style.opacity=''
+ image.src=photoURL(i);image.alt=photos[i][1]
+ $('cap43').textContent=image.alt+'　·　'+labelDate(i)+'　'+id
+ full43.querySelectorAll('button[aria-label$="張"]').forEach(b=>b.hidden=ids43().length<2)
+ if(!full43.open)full43.showModal()
+}
+function zoomBy43(d){if(ids43().length>1)zoom43at((img43+d+2)%2)}
+function art43(r){
+ const ritual=type43===0
+ const box=ritual?(ver43?[55,165,990,615]:[70,320,640,430]):[35,15,1030,755]
+ const [x,y,w,h]=box
+ const plane=$('canvas43')
+ if(frame43!==box.join(' ')){
+   frame43=box.join(' ');plane.style.aspectRatio=w+'/'+h
+   if(!base43)base43=atlasArt(false).replace(/id="([^"]+)"/g,'id="walk43-$1"').replace(/(href="|url\()#/g,'$1#walk43-')
+   $('art43').innerHTML=base43.replace('0 0 1100 800',frame43)
+ }
+ const pos=i=>'left:'+((nodes[i].x-x)/w*100)+'%;top:'+((nodes[i].y-y)/h*100)+'%'
+ const shown=ritual?(ver43?[2,6,4,5,1]:[3,2,6]):r.n
+ let extra=''
+ if(r.from!=null){
+   const a=nodes[r.from],b=nodes[r.n[0]],dx=b.x-a.x,dy=b.y-a.y
+   const bend=Math.min(95,Math.hypot(dx,dy)/4)
+   const path='M'+a.x+' '+a.y+' Q'+((a.x+b.x)/2+(Math.abs(dx)<50?-bend:0))+' '+((a.y+b.y)/2+(Math.abs(dx)<50?0:(dx>0?-bend:bend)))+' '+b.x+' '+b.y
+   extra='<svg class="route43" aria-hidden="true" viewBox="'+frame43+'" fill="none"><path vector-effect="non-scaling-stroke" d="'+path+'" stroke="#fff8e0" stroke-width="5"/><path class="line43" vector-effect="non-scaling-stroke" d="'+path+'" stroke="#a33824" stroke-width="2.6" stroke-dasharray="7 4"/></svg>'
+ }
+ $('marks43').innerHTML=extra+shown.map((i,j)=>{
+   const anno=type43===1&&r.n[0]===i?['祭址','齋戒','議建高台','院落改建','琉璃台座','禮後賜茶','校方使用','圖書館遷出','修繕開放','東門開通','回訪'][step43]:''
+   const active=r.n.includes(i),side=[4,5,34].includes(i)?'left':i===6?'right':i===33?'under':'above'
+   return '<button class="mark43 '+side+'43 '+(active?'on43':'')+'" style="'+pos(i)+'" aria-label="在主圖查看'+nodes[i].name+'" onclick="mapGo43('+i+')"><span>'+short43(i)+(anno?'<em>'+anno+'</em>':'')+'</span></button>'
+ }).join('')+(r.n.length?'':'<div class="uncertain43">外門位置未定，圖上留空</div>')
+ $('legend43').innerHTML='<span>今址示意　·　北向上　<button onclick="pause43();readPanel(8519,true)">看館圖 ↗</button></span>'+(type43===2?'標示方位，非拍攝座標':ritual?(r.n.length?'虛線表示禮序，非實際路線':'史書未指明是哪一座門'):'朱色標示事件地點，非歷史復原圖')
+}
+function paint43(){
+ const list=records43(),r=current43(),last=step43===list.length-1,ritual=type43===0,school=type43===2
+ $('count43').textContent=count43(step43+1)+' / '+count43(list.length)
+ $('back43').disabled=!step43;$('forward43').disabled=last
+ press43('strip43',step43)
+ const bar=$('strip43'),target=bar.children[step43]
+ bar.scrollLeft=target.offsetLeft+target.offsetWidth/2-bar.clientWidth/2
+ art43(r)
+ const period=ritual?(ver43?'順治十一年':'弘治元年')+'定儀'+(r.note?'　·　'+r.note:''):school?'田野筆記　／　'+r.period:r.y+'　'+r.period
+ const sources=ritual?[ver43?10:9]:r.refs
+ let citation=sources.map(j=>'<a target="_blank" rel="noopener noreferrer" title="'+refs[j][1]+'" onclick="pause43()" href="'+refs[j][2]+(r.q&&j===sources[0]?'#:~:text='+encodeURIComponent(r.q):'')+'">'+cite43[j]+' ↗</a>').join('')
+ const plate=r.n.length?nodes[r.n[0]].plate:null
+ if(plate&&panels[plate]&&panels[plate][0]!=='導覽圖')
+   citation+='<button onclick="pause43();readPanel('+plate+')">館方'+(panels[plate][0]==='院落圖'?'院落圖':'展牌')+' ↗</button>'
+ $('story43').innerHTML='<div class="date43">'+period+'</div><h2>'+r.t+'</h2>'+(r.q?'<div class="quote43">「'+r.q+'」</div>':'')+'<p>'+r.body+'</p>'+(r.limit?'<p class="limit43">'+r.limit+'</p>':'')+(citation?'<div class="cite43">'+citation+'</div>':'')+(!school&&r.img?photo43(r.img):'')
+ if(ritual&&!r.n.length)$('story43').insertAdjacentHTML('beforeend','<button class="match43" onclick="open43(0,2,1)"><small>對讀《清史稿》卷八十三　／　順治十一年</small>「帝御觀耕台，南鄉坐」　↗</button>')
+ $('plates43').innerHTML=school?r.pic.map(photo43).join(''):''
+ let links=''
+ const link=(text,cmd)=>'<button onclick="'+cmd+'">'+text+'　↗</button>'
+ if(ritual){
+  if(r.jump!=null)links+=link('看 '+years43[r.jump].y+' 年沿革','open43(1,'+r.jump+')')
+  const parallel=(ver43?[1,3,4,null,5,null]:[null,0,null,1,2,null])[step43]
+  links+=link((parallel==null?'另讀':'對讀')+(ver43?'弘治':'順治')+'定儀','open43(0,'+(parallel??0)+','+(1-ver43)+')')
+  links+=link('親耕五站圖錄','end43();tour(0)')
+  links+=link('三推還是四推？','end43();collate()')
+ }else if(school){
+  if(step43===3)links+=link('滑動比較這十九天','end43();campus()')
+  else links+=link('看十九天的變化','open43(2,3)')
+  links+=link('查看沿革','open43(1,'+[6,7,9,10][step43]+')')
+ }else{
+  const compare={1:5,2:4,3:8,4:2,5:1,8:3,9:10,10:9}[step43]
+  if(compare!=null)links+=link('對照 '+years43[compare].y+' 年','open43(1,'+compare+')')
+  if(r.school!=null)links+=link('育才舊址實拍','open43(2,'+r.school+')')
+  if(step43===2||step43===4)links+=link('明清如何觀耕？','open43(0,'+(step43===2?'4,0':'2,1')+')')
+ }
+ if(r.n.length)links+=link('主圖查看'+nodes[r.n[0]].name,'mapGo43('+r.n[0]+')')
+ $('links43').innerHTML=links
+ page43.scrollTop=0
+}
+page43.addEventListener('close',()=>{if(!page43.open)pause43()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause43()})
+for(const el of [page43,full43])el.addEventListener('keydown',e=>{
+ if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return
+ e.preventDefault();const d=e.key==='ArrowRight'?1:-1
+ if(el===page43)advance43(d);else zoomBy43(d)
+})
+
 function fieldLink(){
+ const deep43=['#ritual','#years','#school'].indexOf(location.hash)
+ if(deep43>=0)return open43(deep43,0,0)
+
  const code=location.hash.slice(1)
  if(code==='study')return collate()
  if(code==='version')return editions()
@@ -1705,6 +2064,7 @@ function fieldLink(){
 }
 fieldLink()
 window.addEventListener('hashchange',()=>{
+ end43()
  if(placard.open)placard.close()
  if(modal.open)modal.close()
  fieldLink()
@@ -1782,9 +2142,9 @@ body:has(#folio[open]){overflow:hidden}
 </div>
 <div class="caption"><span class="where" aria-live="polite">太歲殿 · 簷下落日</span><button class="switch" aria-label="上一幅實景" onclick="changeShot(-1)">←</button><span class="count">01 / 03</span><button class="switch" aria-label="下一幅實景" onclick="changeShot(1)">→</button></div>
 <div class="footlinks">
-<button class="topic" onclick="goIn('walk')"><em>01</em>親耕五站<small>從春耕到秋藏</small><span>↗</span></button>
+<button class="topic" onclick="goIn('walk')"><em>01</em>親耕禮序<small>對讀明清定儀</small><span>↗</span></button>
 <button class="topic" onclick="goIn('study')"><em>02</em>三推還是四推？<small>與 AI 校讀</small><span>↗</span></button>
-<button class="topic" onclick="goIn('campus')"><em>03</em>校舍舊址的十九天<small>同地再訪</small><span>↗</span></button>
+<button class="topic" onclick="goIn('campus')"><em>03</em>育才舊址<small>四組實地對照</small><span>↗</span></button>
 </div></div></dialog>
 <script>
 const coverEl=document.querySelector('#folio'), coverShots=Array.from(coverEl.querySelectorAll('img.scenery'))
@@ -1798,9 +2158,9 @@ function changeShot(d){
 function goIn(dest){
  coverEl.close()
  document.querySelector('.openSeal').focus({preventScroll:true})
- if(dest==='walk')tour(0)
+ if(dest==='walk')open43(0)
  if(dest==='study')collate(3)
- if(dest==='campus')compare(campusPair)
+ if(dest==='campus')open43(2)
 }
 function seeCover(){coverEl.showModal();coverEl.scrollTop=0}
 coverEl.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')changeShot(e.key==='ArrowLeft'?-1:1)})
